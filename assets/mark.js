@@ -392,10 +392,23 @@ function mount(stage) {
     });
   }
   let raf = 0, t0 = 0, frames = 0, spent = 0, warm = 0, tier = 0;
+  /* The mark turns in steps, not in one long sweep. Each step holds the 01
+     face still, then the mark turns one whole revolution to the next hold, so
+     wherever a visitor stops scrolling the mark settles face-on and reads as
+     the mark. The angle eases towards a whole-turn target instead of being
+     mapped straight onto scroll: that is what keeps it legible at rest. */
+  const STEPS = window.matchMedia("(max-width: 900px)").matches ? 1 : 2;
+  const HOLD = 0.66;
+  const TURN_TAU = 0.13;
+  const BASE_Y = -0.28;
+  let turnAngle = 0, turnReady = 0, lastNow = 0;
   function frame(now) {
     raf = 0;
     if (reduce.matches) return;
     if (!t0) t0 = now;
+    if (!lastNow) lastNow = now;
+    const dt = Math.min(0.1, (now - lastNow) / 1e3);
+    lastNow = now;
     const t = (now - t0) / 1e3;
     const r = stage.getBoundingClientRect();
     const vh = window.innerHeight || 1;
@@ -408,9 +421,18 @@ function mount(stage) {
     }
     px += (tx - px) * 0.06;
     py += (ty - py) * 0.06;
-    mark.rotation.y = -0.28 + e * Math.PI * 2 + px * 0.42 + Math.sin(t * 0.34) * 0.055;
-    mark.rotation.x = -py * 0.3 + Math.sin(e * Math.PI) * 0.1 + Math.sin(t * 0.27) * 0.025;
-    mark.position.y = Math.sin(t * 0.6) * 0.07;
+    const steps = e * STEPS;
+    const stepNo = Math.floor(steps);
+    const inStep = steps - stepNo;
+    const target = (stepNo + (inStep >= HOLD ? 1 : 0)) * Math.PI * 2;
+    if (!turnReady) {
+      turnAngle = target;
+      turnReady = 1;
+    } else {
+      turnAngle += (target - turnAngle) * (1 - Math.exp(-dt / TURN_TAU));
+    }
+    mark.rotation.y = BASE_Y + turnAngle + px * 0.42;
+    mark.rotation.x = -py * 0.3 + Math.sin(e * Math.PI) * 0.1;
     world.rotation.y = px * 0.16;
     world.rotation.x = -py * 0.08;
     r1.rotation.z = t * 0.07;
