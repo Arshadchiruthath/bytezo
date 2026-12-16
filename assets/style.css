@@ -304,11 +304,38 @@ body.nav-locked { overflow: hidden; }
   padding: calc(env(safe-area-inset-top, 0px) + 150px) 0 clamp(60px, 8vw, 104px);
   background: var(--ink);
 }
+/* The red field keeps the reach and the strength it had: a straight ramp from
+   the colour to nothing over the same radius. What changes is only the last
+   fifth of the ramp, which now eases to zero instead of stopping on a corner.
+   A ramp that ends on a corner puts its final alpha levels a couple of pixels
+   apart, and that is what reads as the edge of the light. */
 .hero.red {
   background-color: var(--ink);
   background-image:
-    radial-gradient(70% 90% at 78% 22%, rgba(232, 66, 66, .38), transparent 62%),
-    radial-gradient(60% 70% at 8% 88%, rgba(232, 66, 66, .16), transparent 70%),
+    radial-gradient(70% 90% at 78% 22%,
+      rgba(232, 66, 66, .38) 0%,
+      rgba(232, 66, 66, .3257) 8.9%,
+      rgba(232, 66, 66, .2713) 17.7%,
+      rgba(232, 66, 66, .217) 26.6%,
+      rgba(232, 66, 66, .163) 35.4%,
+      rgba(232, 66, 66, .1087) 44.3%,
+      rgba(232, 66, 66, .076) 49.6%,
+      rgba(232, 66, 66, .0428) 52.7%,
+      rgba(232, 66, 66, .019) 55.8%,
+      rgba(232, 66, 66, .0048) 58.9%,
+      rgba(232, 66, 66, 0) 62%),
+    radial-gradient(60% 70% at 8% 88%,
+      rgba(232, 66, 66, .16) 0%,
+      rgba(232, 66, 66, .1371) 10%,
+      rgba(232, 66, 66, .1142) 20%,
+      rgba(232, 66, 66, .0914) 30%,
+      rgba(232, 66, 66, .0686) 40%,
+      rgba(232, 66, 66, .0458) 50%,
+      rgba(232, 66, 66, .032) 56%,
+      rgba(232, 66, 66, .018) 59.5%,
+      rgba(232, 66, 66, .008) 63%,
+      rgba(232, 66, 66, .002) 66.5%,
+      rgba(232, 66, 66, 0) 70%),
     linear-gradient(180deg, #08080b 0%, #060608 100%);
 }
 .hero::before {
@@ -320,8 +347,17 @@ body.nav-locked { overflow: hidden; }
     linear-gradient(rgba(255, 255, 255, .035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, .035) 1px, transparent 1px);
   background-size: 88px 88px;
-  mask-image: radial-gradient(70% 60% at 46% 42%, #000 8%, transparent 72%);
-  -webkit-mask-image: radial-gradient(70% 60% at 46% 42%, #000 8%, transparent 72%);
+  /* The grid keeps its ramp and only eases at the end, for the same reason. */
+  mask-image: radial-gradient(70% 60% at 46% 42%,
+    #000 8%, rgba(0, 0, 0, .8125) 20%, rgba(0, 0, 0, .625) 32%, rgba(0, 0, 0, .4375) 44%,
+    rgba(0, 0, 0, .281) 54%, rgba(0, 0, 0, .25) 56%, rgba(0, 0, 0, .2) 59.2%,
+    rgba(0, 0, 0, .1125) 62.4%, rgba(0, 0, 0, .05) 65.6%, rgba(0, 0, 0, .0125) 68.8%,
+    rgba(0, 0, 0, 0) 72%);
+  -webkit-mask-image: radial-gradient(70% 60% at 46% 42%,
+    #000 8%, rgba(0, 0, 0, .8125) 20%, rgba(0, 0, 0, .625) 32%, rgba(0, 0, 0, .4375) 44%,
+    rgba(0, 0, 0, .281) 54%, rgba(0, 0, 0, .25) 56%, rgba(0, 0, 0, .2) 59.2%,
+    rgba(0, 0, 0, .1125) 62.4%, rgba(0, 0, 0, .05) 65.6%, rgba(0, 0, 0, .0125) 68.8%,
+    rgba(0, 0, 0, 0) 72%);
 }
 .hero-grid {
   position: relative;
@@ -354,7 +390,18 @@ body.nav-locked { overflow: hidden; }
   content: "";
   position: absolute;
   inset: -14% -10%;
-  background: radial-gradient(closest-side, rgba(232, 66, 66, .34), transparent 72%);
+  background: radial-gradient(closest-side,
+    rgba(232, 66, 66, .34) 0%,
+    rgba(232, 66, 66, .2914) 10.3%,
+    rgba(232, 66, 66, .2428) 20.6%,
+    rgba(232, 66, 66, .1941) 30.9%,
+    rgba(232, 66, 66, .1459) 41.1%,
+    rgba(232, 66, 66, .0972) 51.4%,
+    rgba(232, 66, 66, .068) 57.6%,
+    rgba(232, 66, 66, .0383) 61.2%,
+    rgba(232, 66, 66, .017) 64.8%,
+    rgba(232, 66, 66, .0043) 68.4%,
+    rgba(232, 66, 66, 0) 72%);
   filter: blur(28px);
   pointer-events: none;
 }
@@ -1019,6 +1066,31 @@ h2::before {
   .js .rv { opacity: 1; transform: none; }
   .bin-track { animation: none; }
   .code .cur { animation: none; }
+}
+
+/* The WebGL canvas carries the rings, the floor grid and the dust. Where the
+   canvas box ended, those were cut off square: a panel behind the mark instead
+   of light falling into the page. Fading the canvas out before its own edges
+   lets them dissolve. The ramp is eased rather than straight, so a line that
+   crosses it dims along a curve instead of kinking where the fade starts, and
+   it is fully opaque across the middle, where the mark turns. */
+.b3d {
+  -webkit-mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .156) 3.75%, rgba(0, 0, 0, .5) 7.5%,
+      rgba(0, 0, 0, .844) 11.25%, #000 15%, #000 85%, rgba(0, 0, 0, .844) 88.75%,
+      rgba(0, 0, 0, .5) 92.5%, rgba(0, 0, 0, .156) 96.25%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .156) 3.25%, rgba(0, 0, 0, .5) 6.5%,
+      rgba(0, 0, 0, .844) 9.75%, #000 13%, #000 87%, rgba(0, 0, 0, .844) 90.25%,
+      rgba(0, 0, 0, .5) 93.5%, rgba(0, 0, 0, .156) 96.75%, rgba(0, 0, 0, 0) 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .156) 3.75%, rgba(0, 0, 0, .5) 7.5%,
+      rgba(0, 0, 0, .844) 11.25%, #000 15%, #000 85%, rgba(0, 0, 0, .844) 88.75%,
+      rgba(0, 0, 0, .5) 92.5%, rgba(0, 0, 0, .156) 96.25%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, .156) 3.25%, rgba(0, 0, 0, .5) 6.5%,
+      rgba(0, 0, 0, .844) 9.75%, #000 13%, #000 87%, rgba(0, 0, 0, .844) 90.25%,
+      rgba(0, 0, 0, .5) 93.5%, rgba(0, 0, 0, .156) 96.75%, rgba(0, 0, 0, 0) 100%);
+  mask-composite: intersect;
 }
 
 /* DEMO 3 — the small readouts that sit over the mark. Decoration only. */

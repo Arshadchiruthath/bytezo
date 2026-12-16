@@ -56,7 +56,13 @@ function mount(stage, opts) {
   var glow = document.createElement("div");
   glow.className = "b2d-glow";
   glow.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;" +
-    "background:radial-gradient(circle,rgba(232,66,66,.20),rgba(232,66,66,.06) 46%,rgba(232,66,66,0) 68%)";
+    /* same ramp and reach as before; only the last fifth eases out, so the glow
+       thins away instead of ending on a corner */
+    "background:radial-gradient(circle,rgba(232,66,66,.20) 0%,rgba(232,66,66,.1635) 12%," +
+    "rgba(232,66,66,.127) 24%,rgba(232,66,66,.0904) 36%,rgba(232,66,66,.06) 46%," +
+    "rgba(232,66,66,.0491) 50%,rgba(232,66,66,.0382) 54%,rgba(232,66,66,.03) 57%," +
+    "rgba(232,66,66,.021) 60.3%,rgba(232,66,66,.012) 63.6%,rgba(232,66,66,.0068) 64.7%," +
+    "rgba(232,66,66,.003) 65.8%,rgba(232,66,66,.0008) 66.9%,rgba(232,66,66,0) 68%)";
   var ringA = document.createElement("div");
   ringA.className = "b2d-ring";
   ringA.style.cssText = "position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;" +
