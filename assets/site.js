@@ -260,18 +260,55 @@
   }
 })();
 
-/* DEMO 3 — the brand mark. Fetched only once the hero visual is close, so it
-   never competes with first paint; skipped under reduced motion. */
+/* DEMO 3 — the brand mark. WebGL is the primary path and is fetched only once
+   the hero visual is close, so it never competes with first paint. If the
+   browser cannot create a WebGL context, if the library or the geometry fails,
+   or if the renderer drops out, the same mark is drawn with CSS 3D transforms
+   instead (assets/mark2d.js). Under reduced motion the mark is drawn once and
+   left still. The photo behind it only stays if neither path can build the
+   mark at all. */
 (function () {
   'use strict';
   var stage = document.querySelector('.hero-visual');
-  if (!stage || !window.WebGLRenderingContext) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!stage) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started = false;
+  var cssTried = false;
+
+  function cssMark() {
+    if (cssTried) return;
+    cssTried = true;
+    import('/assets/mark2d.js').then(function (m) {
+      m.mount(stage, { 'static': reduce });
+    })['catch'](function () {});
+  }
+
+  function canWebGL() {
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl2');
+      if (!gl) return false;
+      var lose = gl.getExtension('WEBGL_lose_context');
+      if (lose) lose.loseContext();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /* no library to fetch and nothing to animate: draw the mark straight away */
+  if (reduce || !canWebGL()) {
+    if (window.requestAnimationFrame) requestAnimationFrame(cssMark);
+    else cssMark();
+    return;
+  }
+
   function go() {
     if (started) return;
     started = true;
-    import('/assets/mark.js').then(function (m) { console.log('D3 imported'); m.mount(stage); console.log('D3 mounted'); })['catch'](function (e) { console.log('D3 FAIL '+e.message); });
+    import('/assets/mark.js').then(function (m) {
+      if (m.mount(stage, { onFallback: cssMark }) === false) cssMark();
+    })['catch'](cssMark);
   }
   /* never compete with first paint: wait for load, then for idle */
   function soon() {

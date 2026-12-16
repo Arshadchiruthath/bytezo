@@ -307,10 +307,14 @@ function particles(count, spread) {
     blending: AdditiveBlending
   }));
 }
-function mount(stage) {
-  if (!stage || stage.dataset.b3d) return;
+function mount(stage, opts) {
+  /* The caller owns what happens when WebGL cannot draw the mark: it passes
+     onFallback, which runs once if the renderer never starts or if it drops
+     out later, so the CSS mark can take over instead of the photo. */
+  const fallback = (opts && opts.onFallback) || function () {};
+  if (!stage || stage.dataset.b3d) return false;
   const geo = buildGeometry();
-  if (!geo) return;
+  if (!geo) return false;
   const card = stage.querySelector(".hero-card");
   const canvas = document.createElement("canvas");
   canvas.className = "b3d";
@@ -322,7 +326,7 @@ function mount(stage) {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
   } catch (e) {
     stage.removeChild(canvas);
-    return;
+    return false;
   }
   stage.dataset.b3d = "1";
   renderer.setClearAlpha(0);
@@ -450,18 +454,23 @@ function mount(stage) {
       if (hud2) hud2.style.opacity = "1";
     }
     if (frames > 12) {
-      spent += now - (frame.last || now);
-      warm++;
+      const gap = now - (frame.last || now);
+      /* a tab switch, a scroll hitch or the first shader compile starves a few
+         frames; that is not a slow device, so keep those out of the sample */
+      if (gap < 200) {
+        spent += gap;
+        warm++;
+      }
     }
     frame.last = now;
     frames++;
-    if (warm === 60) {
+    if (warm >= 60) {
       const fps = 1e3 / (spent / warm);
+      spent = 0;
+      warm = 0;
       if (fps < 22 && tier === 0) {
         tier = 1;
         renderer.setPixelRatio(1);
-        spent = 0;
-        warm = 0;
       } else if (fps < 18 && tier === 1) {
         teardown();
         return;
@@ -490,6 +499,7 @@ function mount(stage) {
     const hud2 = stage.querySelector(".b3d-hud");
     if (hud2 && hud2.parentNode) hud2.parentNode.removeChild(hud2);
     delete stage.dataset.b3d;
+    fallback();
   }
   const hud = document.createElement("div");
   hud.className = "b3d-hud";
@@ -518,6 +528,7 @@ function mount(stage) {
   }
   hud.style.opacity = "1";
   start();
+  return true;
 }
 export {
   mount
