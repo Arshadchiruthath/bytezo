@@ -114,18 +114,27 @@
     ]
   }
   </script>
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 
 <body>
   <div id="cursor-dot" aria-hidden="true"></div>
   <div id="cursor-ring" aria-hidden="true"></div>
-  <header>
+  <header class="hdr" id="hdr">
     <div class="wrap bar">
-      <a href="/" aria-label="Bytezo home"><img
+      <a class="brand" href="#top" aria-label="Bytezo home"><img
           src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI0OC4zMiAyMTYuNzkgMzQ1LjEzIDE2MC45OCI+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNIDI4NS42MDE1NjIgMjkxLjE2Nzk2OSBDIDI4NC40NTcwMzEgMjg5LjE5NTMxMiAyODIuNzgxMjUgMjg3Ljk4MDQ2OSAyODAuNTY2NDA2IDI4Ny41MzEyNSBDIDI3OC4zNTE1NjIgMjg3LjA4MjAzMSAyNzQuNjc1NzgxIDI4Ni44NTE1NjIgMjY5LjUzNTE1NiAyODYuODUxNTYyIEwgMjY4LjI1IDI4Ni44NTE1NjIgTCAyNjguMjUgMzY0LjQ4NDM3NSBDIDI3NC4xMDU0NjkgMzY0LjQ4NDM3NSAyNzguMzIwMzEyIDM2NC4yNjE3MTkgMjgwLjg5MDYyNSAzNjMuODA4NTk0IEMgMjgzLjQ1NzAzMSAzNjMuMzU5Mzc1IDI4NS4xNzE4NzUgMzYyLjQyNTc4MSAyODYuMDI3MzQ0IDM2MS4wMTU2MjUgQyAyODYuODg2NzE5IDM1OS42MDkzNzUgMjg3LjMxNjQwNiAzNTcuMjY5NTMxIDI4Ny4zMTY0MDYgMzUzLjk5NjA5NCBMIDI4Ny4zMTY0MDYgMzAxLjA2MjUgQyAyODcuMzE2NDA2IDI5Ni40Mzc1IDI4Ni43NDIxODggMjkzLjE0MDYyNSAyODUuNjAxNTYyIDI5MS4xNjc5NjkgTSAyODcuMzE2NDA2IDI0MC42Nzk2ODggQyAyODcuMzE2NDA2IDIzNy40MTQwNjIgMjg2Ljg4NjcxOSAyMzUuMDcwMzEyIDI4Ni4wMjczNDQgMjMzLjY2MDE1NiBDIDI4NS4xNzE4NzUgMjMyLjI1MzkwNiAyODMuNDU3MDMxIDIzMS4zMjQyMTkgMjgwLjg5MDYyNSAyMzAuODcxMDk0IEMgMjc4LjMyMDMxMiAyMzAuNDIxODc1IDI3NC4xMDU0NjkgMjMwLjE5NTMxMiAyNjguMjUgMjMwLjE5NTMxMiBMIDI2OC4yNSAyNzMuNjYwMTU2IEwgMjc2LjM5MDYyNSAyNzMuNjYwMTU2IEMgMjgxLjI0MjE4OCAyNzMuNjYwMTU2IDI4NC4yODEyNSAyNzIuNzAzMTI1IDI4NS40OTYwOTQgMjcwLjc4NTE1NiBDIDI4Ni43MDcwMzEgMjY4Ljg2NzE4OCAyODcuMzE2NDA2IDI2Ni4yNzczNDQgMjg3LjMxNjQwNiAyNjMuMDAzOTA2IFogTSAyNzQuODkwNjI1IDIxNy4wMDM5MDYgQyAyODYuNDU3MDMxIDIxNy4wMDM5MDYgMjk0Ljc3NzM0NCAyMTguNTgyMDMxIDI5OS44NDc2NTYgMjIxLjczODI4MSBDIDMwNC45MTc5NjkgMjI0Ljg5NDUzMSAzMDcuNDUzMTI1IDIyOS45Njg3NSAzMDcuNDUzMTI1IDIzNi45NjA5MzggTCAzMDcuNDUzMTI1IDI2Mi44MzU5MzggQyAzMDcuNDUzMTI1IDI3MC4yNzczNDQgMzA0LjMxMjUgMjc1LjY5MTQwNiAyOTguMDI3MzQ0IDI3OS4wNzQyMTkgQyAzMDQuMzEyNSAyODIuOTEwMTU2IDMwNy40NTMxMjUgMjg4Ljc2OTUzMSAzMDcuNDUzMTI1IDI5Ni42NjQwNjIgTCAzMDcuNDUzMTI1IDM1Ny43MTg3NSBDIDMwNy40NTMxMjUgMzY0LjcxMDkzOCAzMDQuOTE3OTY5IDM2OS43ODUxNTYgMjk5Ljg0NzY1NiAzNzIuOTQxNDA2IEMgMjk0Ljc3NzM0NCAzNzYuMDk3NjU2IDI4Ni40NTcwMzEgMzc3LjY3NTc4MSAyNzQuODkwNjI1IDM3Ny42NzU3ODEgTCAyNDguMzI0MjE5IDM3Ny42NzU3ODEgTCAyNDguMzI0MjE5IDIxNy4wMDM5MDYgWiBNIDI3NC44OTA2MjUgMjE3LjAwMzkwNiAgTSAzNTEuNTMxMjUgMjE3LjAwMzkwNiBMIDM3MS42NzE4NzUgMjE3LjAwMzkwNiBMIDM3MS42NzE4NzUgMzUzLjY4NzUgQyAzNzEuNjcxODc1IDM2Mi4yNDYwOTQgMzY4LjcwNzAzMSAzNjguMzg2NzE5IDM2Mi43ODEyNSAzNzIuMTAxNTYyIEMgMzU2Ljg1MTU2MiAzNzUuODE2NDA2IDM0OS42MDU0NjkgMzc3LjY3NTc4MSAzNDEuMDM1MTU2IDM3Ny42NzU3ODEgQyAzMzIuMTc5Njg4IDM3Ny42NzU3ODEgMzIzLjI1MzkwNiAzNzUuMTk5MjE5IDMxNC4yNTc4MTIgMzcwLjI0MjE4OCBMIDMyMS45Njg3NSAzNTguMjQ2MDk0IEMgMzI1LjI1MzkwNiAzNjAuMTYwMTU2IDMyOC4xNDQ1MzEgMzYxLjUxMTcxOSAzMzAuNjQ4NDM4IDM2Mi4zMDA3ODEgQyAzMzMuMTQwNjI1IDM2My4wODk4NDQgMzM1LjY3OTY4OCAzNjMuNDg0Mzc1IDMzOC4yNSAzNjMuNDg0Mzc1IEMgMzQzLjM5NDUzMSAzNjMuNDg0Mzc1IDM0Ni44OTA2MjUgMzYyLjUyNzM0NCAzNDguNzQ2MDk0IDM2MC42MTMyODEgQyAzNTAuNjAxNTYyIDM1OC42OTUzMTIgMzUxLjUzMTI1IDM1NS45Mzc1IDM1MS41MzEyNSAzNTIuMzM1OTM4IEwgMzUxLjUzMTI1IDM0MS4wMTU2MjUgTCAzNDYuNjA1NDY5IDM0Mi4wMjczNDQgQyAzNDEuMTc1NzgxIDM0My4xNTYyNSAzMzYuOTY0ODQ0IDM0My43MTg3NSAzMzMuOTY0ODQ0IDM0My43MTg3NSBDIDMyNi41MzkwNjIgMzQzLjcxODc1IDMyMS4xMDkzNzUgMzQyLjE0MDYyNSAzMTcuNjgzNTk0IDMzOC45ODgyODEgQyAzMTQuMjU3ODEyIDMzNS44MzU5MzggMzEyLjU0Mjk2OSAzMzAuNTk3NjU2IDMxMi41NDI5NjkgMzIzLjI3MzQzOCBMIDMxMi41NDI5NjkgMjE3LjAwMzkwNiBMIDMzMi40NjQ4NDQgMjE3LjAwMzkwNiBMIDMzMi40NjQ4NDQgMzIwLjQwMjM0NCBDIDMzMi40NjQ4NDQgMzIzLjQ0NTMxMiAzMzMuMDcwMzEyIDMyNS42OTkyMTkgMzM0LjI4NTE1NiAzMjcuMTYwMTU2IEMgMzM1LjUgMzI4LjYyNSAzMzcuNjA5Mzc1IDMyOS4zNTkzNzUgMzQwLjYwOTM3NSAzMjkuMzU5Mzc1IEMgMzQyLjg5MDYyNSAzMjkuMzU5Mzc1IDM0NS4xMDU0NjkgMzI5LjA3ODEyNSAzNDcuMjQ2MDk0IDMyOC41MTE3MTkgQyAzNDkuMzkwNjI1IDMyNy45NDkyMTkgMzUwLjgxNjQwNiAzMjcuNTU4NTk0IDM1MS41MzEyNSAzMjcuMzI4MTI1IFogTSAzNTEuNTMxMjUgMjE3LjAwMzkwNiAgTSA0MTMuMTc5Njg4IDM2My4xMzY3MTkgTCA0MTMuMTc5Njg4IDM3Ny42NzU3ODEgTCA0MDIuNDY4NzUgMzc3LjY3NTc4MSBDIDM5Mi42MTMyODEgMzc3LjY3NTc4MSAzODUuODY3MTg4IDM3NS41IDM4Mi4yMjI2NTYgMzcxLjE0NDUzMSBDIDM3OC41ODIwMzEgMzY2Ljc4OTA2MiAzNzYuNzYxNzE5IDM2MC4xMzI4MTIgMzc2Ljc2MTcxOSAzNTEuMTcxODc1IEwgMzc2Ljc2MTcxOSAyMTcuMDAzOTA2IEwgMzk2LjY4MzU5NCAyMTcuMDAzOTA2IEwgMzk2LjY4MzU5NCAyMzkuNjQwNjI1IEwgNDEwLjYwOTM3NSAyMzkuNjQwNjI1IEwgNDEwLjYwOTM3NSAyNTMuOTk2MDk0IEwgMzk2LjY4MzU5NCAyNTMuOTk2MDk0IEwgMzk2LjY4MzU5NCAzNTAuNDM3NSBDIDM5Ni42ODM1OTQgMzUxLjE3MTg3NSAzOTYuNjQ0NTMxIDM1Mi45NTMxMjUgMzk2LjU3ODEyNSAzNTUuNzczNDM4IEMgMzk2LjUgMzU4LjU5NzY1NiAzOTcuMjg5MDYyIDM2MC41MzEyNSAzOTguOTMzNTk0IDM2MS41NzAzMTIgQyA0MDAuNTc0MjE5IDM2Mi42MTMyODEgNDAzLjI1MzkwNiAzNjMuMTM2NzE5IDQwNi45Njg3NSAzNjMuMTM2NzE5IFogTSA0MTMuMTc5Njg4IDM2My4xMzY3MTkgIE0gNDU0Ljg5ODQzOCAyNzguNzM0Mzc1IEwgNDU0Ljg5ODQzOCAyNDQuOTEwMTU2IEMgNDU0Ljg5ODQzOCAyMzcuNDQxNDA2IDQ1MS44OTg0MzggMjMzLjcwMzEyNSA0NDUuOTAyMzQ0IDIzMy43MDMxMjUgTCA0NDUuMjYxNzE5IDIzMy43MDMxMjUgQyA0NDEuODMyMDMxIDIzMy43MDMxMjUgNDM5LjQwMjM0NCAyMzQuOTAyMzQ0IDQzNy45NzY1NjIgMjM3LjI5Njg3NSBDIDQzNi41NDY4NzUgMjM5LjY5NTMxMiA0MzUuODMyMDMxIDI0My40Mjk2ODggNDM1LjgzMjAzMSAyNDguNTAzOTA2IEwgNDM1LjgzMjAzMSAyNzguNzM0Mzc1IFogTSA0NjcuMjE4NzUgMjI0LjE5MTQwNiBDIDQ3Mi40Mjk2ODggMjI4Ljg0Mzc1IDQ3NS4wMzkwNjIgMjM2LjQ1MzEyNSA0NzUuMDM5MDYyIDI0Ny4wMjM0MzggTCA0NzUuMDM5MDYyIDI5NS4yMjY1NjIgTCA0MzUuODMyMDMxIDI5NS4yMjY1NjIgTCA0MzUuODMyMDMxIDM0Ni4zODY3MTkgQyA0MzUuODMyMDMxIDM1MS4zMjAzMTIgNDM2LjU0Njg3NSAzNTQuOTg0Mzc1IDQzNy45NzY1NjIgMzU3LjM4MjgxMiBDIDQzOS40MDIzNDQgMzU5Ljc4MTI1IDQ0MS44MzIwMzEgMzYwLjk3NjU2MiA0NDUuMjYxNzE5IDM2MC45NzY1NjIgTCA0NDUuOTAyMzQ0IDM2MC45NzY1NjIgQyA0NDkuMDQyOTY5IDM2MC45NzY1NjIgNDUxLjMyODEyNSAzNjAuMDkzNzUgNDUyLjc1NzgxMiAzNTguMzMyMDMxIEMgNDU0LjE4MzU5NCAzNTYuNTcwMzEyIDQ1NC44OTg0MzggMzUzLjc4NTE1NiA0NTQuODk4NDM4IDM0OS45ODA0NjkgTCA0NTQuODk4NDM4IDMwOC4zMzU5MzggTCA0NzUuMDM5MDYyIDMwOC4zMzU5MzggTCA0NzUuMDM5MDYyIDM0Ny44NjcxODggQyA0NzUuMDM5MDYyIDM1OC4zMDA3ODEgNDcyLjQ2ODc1IDM2NS44MzU5MzggNDY3LjMyODEyNSAzNzAuNDg4MjgxIEMgNDYyLjE4MzU5NCAzNzUuMTQwNjI1IDQ1NS40Njg3NSAzNzcuNTM1MTU2IDQ0Ny4xODc1IDM3Ny42NzU3ODEgTCA0NDQuNDAyMzQ0IDM3Ny42NzU3ODEgQyA0MzUuODMyMDMxIDM3Ny42NzU3ODEgNDI4Ljk0MTQwNiAzNzQuODk0NTMxIDQyMy43MzA0NjkgMzY5LjMyNDIxOSBDIDQxOC41MTU2MjUgMzYzLjc1NzgxMiA0MTUuOTEwMTU2IDM1Ni4zOTg0MzggNDE1LjkxMDE1NiAzNDcuMjM0Mzc1IEwgNDE1LjkxMDE1NiAyNDcuNjU2MjUgQyA0MTUuOTEwMTU2IDIzOC40OTYwOTQgNDE4LjUxNTYyNSAyMzEuMDk3NjU2IDQyMy43MzA0NjkgMjI1LjQ2MDkzOCBDIDQyOC45NDE0MDYgMjE5LjgyNDIxOSA0MzUuODMyMDMxIDIxNy4wMDM5MDYgNDQ0LjQwMjM0NCAyMTcuMDAzOTA2IEwgNDQ3LjE4NzUgMjE3LjAwMzkwNiBDIDQ1NS4zMjgxMjUgMjE3LjE0NDUzMSA0NjIuMDAzOTA2IDIxOS41MzkwNjIgNDY3LjIxODc1IDIyNC4xOTE0MDYgIE0gNTMxLjA2MjUgMjE3LjAwMzkwNiBMIDQ5OC43MTA5MzggMzYwLjk2ODc1IEwgNTMxLjI3MzQzOCAzNjAuOTY4NzUgTCA1MzEuMjczNDM4IDM3Ny42NzU3ODEgTCA0NzguNTc0MjE5IDM3Ny42NzU3ODEgTCA0NzguNTc0MjE5IDM2MC45Njg3NSBMIDUwNy4wNjY0MDYgMjMzLjcxMDkzOCBMIDQ3OC4zNTkzNzUgMjMzLjcxMDkzOCBMIDQ3OC4zNTkzNzUgMjE3LjAwMzkwNiBaIE0gNTMxLjA2MjUgMjE3LjAwMzkwNiAgTSA1NzMuNTMxMjUgMzQ1LjYzNjcxOSBMIDU5My40NTMxMjUgMzQ1LjYzNjcxOSBMIDU5My40NTMxMjUgMjQ4LjkxNzk2OSBMIDU3My41MzEyNSAyNDguOTE3OTY5IFogTSA1NzMuNTMxMjUgMzQ1LjYzNjcxOSAgTSA1NzMuNDQ5MjE5IDM0OC45NzI2NTYgTCA1OTMuNDE0MDYyIDM0OC45NzI2NTYgQyA1OTMuMDc0MjE5IDM1Ny4yNjk1MzEgNTkwLjQ4MDQ2OSAzNjQuMDQ2ODc1IDU4NS42MzY3MTkgMzY5LjI4OTA2MiBDIDU4MC40MjE4NzUgMzc0LjkzNzUgNTczLjUzMTI1IDM3Ny43NjU2MjUgNTY0Ljk2NDg0NCAzNzcuNzY1NjI1IEwgNTYxLjUzNTE1NiAzNzcuNzY1NjI1IEMgNTUyLjk2NDg0NCAzNzcuNzY1NjI1IDU0Ni4wNzQyMTkgMzc0LjkzNzUgNTQwLjg1OTM3NSAzNjkuMjg5MDYyIEMgNTM1LjY0NDUzMSAzNjMuNjQ0NTMxIDUzMy4wNDI5NjkgMzU2LjIyNjU2MiA1MzMuMDQyOTY5IDM0Ny4wNTA3ODEgTCA1MzMuMDQyOTY5IDI0Ny40OTYwOTQgQyA1MzMuMDQyOTY5IDIzOC4zMjAzMTIgNTM1LjY0NDUzMSAyMzAuOTA2MjUgNTQwLjg1OTM3NSAyMjUuMjU3ODEyIEMgNTQ2LjA3NDIxOSAyMTkuNjEzMjgxIDU1Mi45NjQ4NDQgMjE2Ljc4NTE1NiA1NjEuNTM1MTU2IDIxNi43ODUxNTYgTCA1NjQuOTY0ODQ0IDIxNi43ODUxNTYgQyA1NzMuNTMxMjUgMjE2Ljc4NTE1NiA1ODAuNDIxODc1IDIxOS42MTMyODEgNTg1LjYzNjcxOSAyMjUuMjU3ODEyIEMgNTkwLjQ4MDQ2OSAyMzAuNTA3ODEyIDU5My4wNzQyMTkgMjM3LjI4NTE1NiA1OTMuNDE0MDYyIDI0NS41ODIwMzEgTCA1NzMuNDU3MDMxIDI0NS41ODIwMzEgQyA1NzMuMjMwNDY5IDI0MS44Nzg5MDYgNTcyLjU0Mjk2OSAyMzkuMDU4NTk0IDU3MS4zODY3MTkgMjM3LjExNzE4OCBDIDU2OS45NjA5MzggMjM0LjcyMjY1NiA1NjcuNTMxMjUgMjMzLjUxNTYyNSA1NjQuMTA1NDY5IDIzMy41MTU2MjUgTCA1NjIuMzkwNjI1IDIzMy41MTU2MjUgQyA1NTguOTYwOTM4IDIzMy41MTU2MjUgNTU2LjUzNTE1NiAyMzQuNzIyNjU2IDU1NS4xMDU0NjkgMjM3LjExNzE4OCBDIDU1My45NTMxMjUgMjM5LjA1ODU5NCA1NTMuMjY1NjI1IDI0MS44Nzg5MDYgNTUzLjAzOTA2MiAyNDUuNTgyMDMxIEMgNTUyLjk5MjE4OCAyNDYuNDU3MDMxIDU1Mi45NjQ4NDQgMjQ3LjM3NSA1NTIuOTY0ODQ0IDI0OC4zNDM3NSBMIDU1Mi45NjQ4NDQgMzQ2LjIwMzEyNSBDIDU1Mi45NjQ4NDQgMzQ3LjE3NTc4MSA1NTIuOTkyMTg4IDM0OC4wOTc2NTYgNTUzLjA0Njg3NSAzNDguOTcyNjU2IEMgNTUzLjI2NTYyNSAzNTIuNjY3OTY5IDU1My45NTMxMjUgMzU1LjQ4ODI4MSA1NTUuMTA1NDY5IDM1Ny40Mjk2ODggQyA1NTYuNTM1MTU2IDM1OS44MjgxMjUgNTU4Ljk2MDkzOCAzNjEuMDMxMjUgNTYyLjM5MDYyNSAzNjEuMDMxMjUgTCA1NjQuMTA1NDY5IDM2MS4wMzEyNSBDIDU2Ny41MzEyNSAzNjEuMDMxMjUgNTY5Ljk2MDkzOCAzNTkuODI4MTI1IDU3MS4zODY3MTkgMzU3LjQyOTY4OCBDIDU3Mi41NDI5NjkgMzU1LjQ4ODI4MSA1NzMuMjMwNDY5IDM1Mi42Njc5NjkgNTczLjQ0OTIxOSAzNDguOTcyNjU2ICIvPjwvc3ZnPg=="
           alt="Bytezo"></a>
-      <nav aria-label="Main"><a href="/#about">About</a><a href="/services/">Services</a><a
+      <nav class="nav" aria-label="Main"><a href="/#about">About</a><a href="/services/">Services</a><a
           href="/#approach">Approach</a><a href="/#why">Why Bytezo</a><a href="/#contact">Contact</a></nav>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <span class="burger-box"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="mnav" id="mnav">
+      <nav aria-label="Mobile"><a href="/#about">About</a><a href="/services/">Services</a><a
+          href="/#approach">Approach</a><a href="/#why">Why Bytezo</a><a href="/#contact">Contact</a></nav>
+      <a class="mnav-wa" href="https://wa.me/919447071972">Chat on WhatsApp</a>
     </div>
   </header>
 
@@ -180,53 +189,44 @@
         <p class="lead" style="margin-top:24px">One project can cover all of it, or you can come in for a single piece.
         </p>
         <div class="cards">
-          <div>
+          <div><span class="thumb" aria-hidden="true"></span>
             <h3>Logo design</h3>
             <p>A mark, a wordmark or both, drawn properly. Tested small, tested in one colour, tested stitched onto
               fabric and printed on a van.</p>
           </div>
-          <div>
-            <h3>Brand identity</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Brand identity</h3>
             <p>The full set: mark, type, colour, layout, imagery direction and the rules that hold them together
               across every surface you own.</p>
           </div>
-          <div>
-            <h3>Brand guidelines</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Brand guidelines</h3>
             <p>A document your team and your vendors can follow. Spacing, minimum sizes, the wrong versions, and what
               to do when a file will not fit.</p>
           </div>
-          <div>
-            <h3>Typography and colour systems</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Typography and colour systems</h3>
             <p>Typefaces chosen for what they cost, how they render and whether they have the glyphs you need. Colour
               values that survive screen, ink and paint.</p>
           </div>
-          <div>
-            <h3>Social media creatives</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Social media creatives</h3>
             <p>Post templates, story layouts, carousels and covers. Designed so a non-designer on your side can swap
               the photo and the text without breaking the grid.</p>
           </div>
-          <div>
-            <h3>Advertising and campaign design</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Advertising and campaign design</h3>
             <p>Print ads, outdoor, digital banners, campaign key visuals. One idea carried across sizes instead of six
               unrelated posters.</p>
           </div>
-          <div>
-            <h3>Posters and banners</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Posters and banners</h3>
             <p>Shop boards, event backdrops, standees, offer posters. Sized for the vendor who will actually print
               them, with bleed and cut marks where they are needed.</p>
           </div>
-          <div>
-            <h3>Packaging design</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Packaging design</h3>
             <p>Labels, boxes, pouches and sleeves. Artwork that accounts for the die line, the material, the barcode
               and whatever the food or cosmetic rules require.</p>
           </div>
-          <div>
-            <h3>Marketing materials</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Marketing materials</h3>
             <p>Brochures, catalogues, flyers, letterheads, signage, uniforms. The unglamorous items that make a small
               business look established.</p>
           </div>
-          <div>
-            <h3>Presentation design</h3>
+          <div><span class="thumb" aria-hidden="true"></span><h3>Presentation design</h3>
             <p>Investor decks, sales decks and tender documents. A template you can keep adding slides to without it
               falling apart.</p>
           </div>
@@ -336,199 +336,12 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      'use strict';
-
-      // 1. Dynamic Header Scroll Glass
-      const header = document.querySelector('header');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-      }, { passive: true });
-
-      // 2. Scroll Reveal Animations (IntersectionObserver)
-      const revealElements = document.querySelectorAll(
-        '.statement .split, .about .card, .about > div, .two > div, .svc .row, .steps li, .why div, .serve div, .vals li, .fut'
-      );
-      revealElements.forEach(el => el.classList.add('reveal'));
-
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, {
-        threshold: 0.12,
-        rootMargin: '0px 0px -40px 0px'
-      });
-
-      revealElements.forEach((el, i) => {
-        const delay = (i % 5) * 0.08;
-        el.style.transitionDelay = `${delay}s`;
-        revealObserver.observe(el);
-      });
-
-      // 3. Hero Card Interactive 3D Perspective Tilt
-      const heroVisual = document.querySelector('.hero-visual');
-      const heroCard = document.querySelector('.hero-card');
-
-      if (heroVisual && heroCard && window.matchMedia('(hover: hover)').matches) {
-        let isHovered = false;
-
-        heroVisual.addEventListener('mouseenter', () => {
-          isHovered = true;
-        });
-
-        heroVisual.addEventListener('mousemove', (e) => {
-          if (!isHovered) return;
-          const rect = heroCard.getBoundingClientRect();
-          const x = e.clientX - rect.left - rect.width / 2;
-          const y = e.clientY - rect.top - rect.height / 2;
-          const rotX = -(y / (rect.height / 2)) * 12;
-          const rotY = (x / (rect.width / 2)) * 12;
-          heroCard.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale3d(1.03, 1.03, 1.03)`;
-        });
-
-        heroVisual.addEventListener('mouseleave', () => {
-          isHovered = false;
-          heroCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        });
-      }
-
-      // 4. Magnetic Buttons
-      const magneticBtns = document.querySelectorAll('.btn');
-      if (window.matchMedia('(hover: hover)').matches) {
-        magneticBtns.forEach(btn => {
-          btn.addEventListener('mousemove', (e) => {
-            const rect = btn.getBoundingClientRect();
-            const x = e.clientX - rect.left - rect.width / 2;
-            const y = e.clientY - rect.top - rect.height / 2;
-            btn.style.transform = `translate(${x * 0.22}px, ${y * 0.22}px) translateY(-2px)`;
-          });
-          btn.addEventListener('mouseleave', () => {
-            btn.style.transform = '';
-          });
-        });
-      }
-
-      // 5. Live Binary Stream Flickering Data
-      const binTrack = document.querySelector('.bin-track');
-      if (binTrack) {
-        setInterval(() => {
-          const spans = binTrack.querySelectorAll('span');
-          if (spans.length > 0) {
-            spans.forEach(span => {
-              const text = span.textContent;
-              const idx = Math.floor(Math.random() * text.length);
-              if (text[idx] === '0') {
-                span.textContent = text.substring(0, idx) + '1' + text.substring(idx + 1);
-              } else if (text[idx] === '1') {
-                span.textContent = text.substring(0, idx) + '0' + text.substring(idx + 1);
-              }
-            });
-          }
-        }, 1200);
-      }
-
-      // 6. Exciting Custom Cursor System
-      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-        const dot = document.getElementById('cursor-dot');
-        const ring = document.getElementById('cursor-ring');
-        if (!dot || !ring) return;
-
-        let mouseX = -100, mouseY = -100;
-        let ringX = -100, ringY = -100;
-        let lastSparkTime = 0;
-
-        document.body.classList.add('cursor-active');
-
-        window.addEventListener('mousemove', (e) => {
-          mouseX = e.clientX;
-          mouseY = e.clientY;
-
-          dot.style.left = `${mouseX}px`;
-          dot.style.top = `${mouseY}px`;
-
-          // Micro particle spark trail when moving
-          const now = Date.now();
-          if (now - lastSparkTime > 50) {
-            lastSparkTime = now;
-            createSpark(mouseX, mouseY);
-          }
-        }, { passive: true });
-
-        // Smooth physics-based ring follower loop
-        function updateRing() {
-          ringX += (mouseX - ringX) * 0.18;
-          ringY += (mouseY - ringY) * 0.18;
-          ring.style.left = `${ringX.toFixed(2)}px`;
-          ring.style.top = `${ringY.toFixed(2)}px`;
-          requestAnimationFrame(updateRing);
-        }
-        requestAnimationFrame(updateRing);
-
-        // Click Ripple Effect
-        window.addEventListener('mousedown', (e) => {
-          ring.style.transform = 'translate(-50%, -50%) scale(0.7)';
-          createRipple(e.clientX, e.clientY);
-        });
-
-        window.addEventListener('mouseup', () => {
-          ring.style.transform = 'translate(-50%, -50%) scale(1)';
-        });
-
-        // Hide when mouse leaves window
-        document.addEventListener('mouseleave', () => {
-          document.body.classList.remove('cursor-active');
-        });
-
-        document.addEventListener('mouseenter', () => {
-          document.body.classList.add('cursor-active');
-        });
-
-        // Interactive hover targets
-        const hoverTargets = document.querySelectorAll('a, button, .btn, .pill span, .row li');
-        hoverTargets.forEach(el => {
-          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
-          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
-        });
-
-        const cardTargets = document.querySelectorAll('.hero-card, .card, .fut, .code, .row');
-        cardTargets.forEach(el => {
-          el.addEventListener('mouseenter', () => document.body.classList.add('cursor-card'));
-          el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-card'));
-        });
-
-        // Helper: Create click ripple
-        function createRipple(x, y) {
-          const ripple = document.createElement('div');
-          ripple.className = 'cursor-ripple';
-          ripple.style.left = `${x}px`;
-          ripple.style.top = `${y}px`;
-          document.body.appendChild(ripple);
-          setTimeout(() => ripple.remove(), 500);
-        }
-
-        // Helper: Create micro spark
-        function createSpark(x, y) {
-          const spark = document.createElement('div');
-          spark.className = 'cursor-spark';
-          const offsetAngle = Math.random() * Math.PI * 2;
-          const dist = Math.random() * 8;
-          spark.style.left = `${x + Math.cos(offsetAngle) * dist}px`;
-          spark.style.top = `${y + Math.sin(offsetAngle) * dist}px`;
-          document.body.appendChild(spark);
-          setTimeout(() => spark.remove(), 550);
-        }
-      }
-    })();
-  </script>
+    <!-- interactions -->
+  <script src="/assets/site.js" defer></script>
+  <div class="dock">
+    <a class="dock-wa" href="https://wa.me/919447071972"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.5-.3-2.3.6.6-2.2-.3-.5A7.2 7.2 0 0 1 12 4.8Zm-2.9 3.4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 1.9s.7 2 .8 2.1c.1.2 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.6-.3-1.2-.6c-.2-.1-.3 0-.5.2l-.6.8c-.1.1-.3.2-.5.1a6 6 0 0 1-1.7-1c-.5-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.4-.5.2-.4v-.4l-.5-1.3c-.2-.4-.3-.4-.5-.4h-.4Z"/></svg>Chat on WhatsApp</a>
+    <a class="dock-cta" href="/#contact">Contact</a>
+  </div>
 </body>
 
 </html>
