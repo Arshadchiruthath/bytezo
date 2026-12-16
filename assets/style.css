@@ -1015,3 +1015,51 @@ h2::before {
   .bin-track { animation: none; }
   .code .cur { animation: none; }
 }
+
+/* DEMO 3 — the small readouts that sit over the mark. Decoration only. */
+.b3d-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  transition: opacity 1.4s ease .3s;
+  font: 600 9px/1 ui-monospace, Menlo, Consolas, monospace;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .42);
+}
+.b3d-hud i { position: absolute; font-style: normal; }
+.b3d-hud i:nth-child(1) { top: 2%; left: 0; }
+.b3d-hud i:nth-child(2) { bottom: 4%; left: 0; }
+.b3d-hud i:nth-child(3) { bottom: 4%; right: 0; }
+@media (max-width: 900px) {
+  .b3d-hud { font-size: 8px; letter-spacing: .14em; }
+}
+
+/* DEMO 3 — the mark turns once, then the page carries on.
+   A wrapper taller than the hero pins the hero while the mark makes one turn.
+   No wheel interception, no scroll lock: it is ordinary sticky positioning.
+   The hero at 100svh plus the padding is the wrapper height, so the turn gets
+   75vh of scroll on desktop. A phone stacks the hero taller than the viewport
+   (about 124vh), so the padding is what the turn gets: 22vh, which is the
+   "short" version asked for without pinning for a screen and a half. */
+/* The spacer is a pseudo-element rather than padding on purpose: a sticky
+   element is only free to move inside its parent's content box, so padding
+   below the hero would give the turn nothing to travel through. */
+.hero-stick { position: relative; }
+.hero-stick::after { content: ""; display: block; height: 75vh; }
+.hero-stick .hero { position: sticky; top: 0; }
+.hero-stick + section { border-top: 1px solid rgba(0, 0, 0, .18); }
+
+@media (max-width: 900px) {
+  .hero-stick::after { height: 22vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stick::after { display: none; }
+  .hero-stick .hero { position: static; }
+}
+
+/* overflow-x:hidden on body makes body a scroll container, which silently
+   kills position:sticky. clip clips without creating one. */
+body { overflow-x: clip; }

@@ -259,3 +259,32 @@
     });
   }
 })();
+
+/* DEMO 3 — the brand mark. Fetched only once the hero visual is close, so it
+   never competes with first paint; skipped under reduced motion. */
+(function () {
+  'use strict';
+  var stage = document.querySelector('.hero-visual');
+  if (!stage || !window.WebGLRenderingContext) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var started = false;
+  function go() {
+    if (started) return;
+    started = true;
+    import('/assets/mark.js').then(function (m) { console.log('D3 imported'); m.mount(stage); console.log('D3 mounted'); })['catch'](function (e) { console.log('D3 FAIL '+e.message); });
+  }
+  /* never compete with first paint: wait for load, then for idle */
+  function soon() {
+    if (document.readyState === 'complete') {
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 });
+      else setTimeout(go, 400);
+    } else {
+      window.addEventListener('load', soon, { once: true });
+    }
+  }
+  if (!('IntersectionObserver' in window)) { soon(); return; }
+  var io = new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { io.disconnect(); soon(); }
+  }, { rootMargin: '450px' });
+  io.observe(stage);
+})();
