@@ -1057,7 +1057,10 @@ h2::before {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-stick::after { display: none; }
-  .hero-stick .hero { position: static; }
+  /* relative, not static: the hero must stop being pinned, but it still has to
+     be the containing block for the circuit drawing, or that decoration escapes
+     the hero's own overflow-x:hidden and widens the page by 80px. */
+  .hero-stick .hero { position: relative; }
 }
 
 /* overflow-x:hidden on body makes body a scroll container, which silently
