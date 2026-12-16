@@ -27,6 +27,9 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#E84242">
+  <!-- the CSS mark is what paints first in the hero slot, so fetch it with the
+       document instead of waiting for the script to ask for it -->
+  <link rel="modulepreload" href="/assets/mark2d.js">
 
   <script type="application/ld+json">
   {

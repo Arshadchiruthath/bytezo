@@ -368,6 +368,11 @@ body.nav-locked { overflow: hidden; }
   background: #0a0305;
   box-shadow: 0 50px 120px -50px rgba(0, 0, 0, .95), 0 0 0 1px rgba(232, 66, 66, .12);
 }
+/* The mark is the hero visual, so the photo is never shown while the page can
+   build the mark: hiding it in the stylesheet keeps it out of the very first
+   paint, before any script has run. site.js puts it back, and only then, if
+   neither the WebGL mark nor the CSS mark can be built at all. */
+.js .hero-visual .hero-card { opacity: 0; }
 .hero-img {
   display: block;
   width: 100%;

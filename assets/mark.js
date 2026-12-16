@@ -396,16 +396,38 @@ function mount(stage, opts) {
     });
   }
   let raf = 0, t0 = 0, frames = 0, spent = 0, warm = 0, tier = 0;
-  /* The mark turns in steps, not in one long sweep. Each step holds the 01
-     face still, then the mark turns one whole revolution to the next hold, so
-     wherever a visitor stops scrolling the mark settles face-on and reads as
-     the mark. The angle eases towards a whole-turn target instead of being
-     mapped straight onto scroll: that is what keeps it legible at rest. */
-  const STEPS = window.matchMedia("(max-width: 900px)").matches ? 1 : 2;
-  const HOLD = 0.66;
-  const TURN_TAU = 0.13;
+  /* The mark turns with the scroll the whole way through the pinned hero, so
+     it is never still while the page moves. The angle runs through a dwell
+     curve: it slows as it crosses the front face and quickens round the back,
+     which keeps the 01 legible for most of the travel without a hold. The
+     angle still eases towards its target instead of snapping onto the scroll
+     position, so a jump in scroll (an anchor, a restored position) cannot whip
+     the mark round. */
+  const TURNS = 2;
+  const DWELL = 0.68;
+  const TURN_TAU = 0.09;
   const BASE_Y = -0.28;
   let turnAngle = 0, turnReady = 0, lastNow = 0;
+  /* The CSS mark is what the slot painted first, so the handover happens in one
+     paint: the canvas goes opaque and the CSS layers leave together, and the
+     slot never shows a gap or two marks at once. */
+  function reveal() {
+    const b2d = stage.querySelector(".b2d");
+    if (b2d) {
+      canvas.style.transition = "none";
+      canvas.style.opacity = "1";
+      b2d.parentNode.removeChild(b2d);
+      delete stage.dataset.b2d;
+    } else {
+      canvas.style.opacity = "1";
+    }
+    if (card) {
+      card.style.transition = "opacity 1s ease";
+      card.style.opacity = "0";
+    }
+    const hud2 = stage.querySelector(".b3d-hud");
+    if (hud2) hud2.style.opacity = "1";
+  }
   function frame(now) {
     raf = 0;
     if (reduce.matches) return;
@@ -417,18 +439,16 @@ function mount(stage, opts) {
     const r = stage.getBoundingClientRect();
     const vh = window.innerHeight || 1;
     const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
-    let e = 0;
+    let q = 0;
     if (wrap) {
       const travel = Math.max(1, wrap.offsetHeight - vh);
-      const q = Math.max(0, Math.min(1, -wrap.getBoundingClientRect().top / travel));
-      e = q * q * (3 - 2 * q);
+      q = Math.max(0, Math.min(1, -wrap.getBoundingClientRect().top / travel));
     }
+    const e = q * q * (3 - 2 * q);
     px += (tx - px) * 0.06;
     py += (ty - py) * 0.06;
-    const steps = e * STEPS;
-    const stepNo = Math.floor(steps);
-    const inStep = steps - stepNo;
-    const target = (stepNo + (inStep >= HOLD ? 1 : 0)) * Math.PI * 2;
+    const u = q * TURNS;
+    const target = u * Math.PI * 2 - DWELL * Math.sin(u * Math.PI * 2);
     if (!turnReady) {
       turnAngle = target;
       turnReady = 1;
@@ -444,15 +464,7 @@ function mount(stage, opts) {
     r3.rotation.z = t * 0.028;
     dust.rotation.y = t * 0.014;
     renderer.render(scene, camera);
-    if (canvas.style.opacity !== "1") {
-      canvas.style.opacity = "1";
-      if (card) {
-        card.style.transition = "opacity 1s ease";
-        card.style.opacity = "0";
-      }
-      const hud2 = stage.querySelector(".b3d-hud");
-      if (hud2) hud2.style.opacity = "1";
-    }
+    if (canvas.style.opacity !== "1") reveal();
     if (frames > 12) {
       const gap = now - (frame.last || now);
       /* a tab switch, a scroll hitch or the first shader compile starves a few
@@ -521,12 +533,7 @@ function mount(stage, opts) {
   mark.rotation.x = -0.05;
   mark.rotation.y = -0.28;
   renderer.render(scene, camera);
-  canvas.style.opacity = "1";
-  if (card) {
-    card.style.transition = "opacity 1s ease";
-    card.style.opacity = "0";
-  }
-  hud.style.opacity = "1";
+  reveal();
   start();
   return true;
 }

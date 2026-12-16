@@ -1,5 +1,5 @@
 /* The hero mark without WebGL.
-   Same glyph, same stepped turn, drawn with CSS 3D transforms so a device that
+   Same glyph, same turn, drawn with CSS 3D transforms so a device that
    cannot create a WebGL context still gets the mark instead of the photo. No
    library: the shape is the cropped mark path out of the inline logo, stacked
    in depth to give it the extruded body, and the stack is turned with the same
@@ -9,8 +9,8 @@ var CROP = [531.5, 215, 64, 165];
 var FACE = "#F1F1F4";
 var EDGE = [232, 66, 66];
 var BASE_Y = -0.28;
-var HOLD = 0.66;
-var TURN_TAU = 0.13;
+var DWELL = 0.68;
+var TURN_TAU = 0.09;
 var MARK_H = 0.675;
 var DEPTH = 0.12;
 var LAYERS = 12;
@@ -43,7 +43,7 @@ function mount(stage, opts) {
   box.className = "b2d";
   box.setAttribute("aria-hidden", "true");
   box.style.cssText = "position:absolute;inset:-6% -3%;width:106%;height:112%;z-index:3;display:block;" +
-    "opacity:0;transition:opacity 1s ease;pointer-events:none;overflow:visible";
+    "opacity:1;pointer-events:none;overflow:visible";
 
   var persp = document.createElement("div");
   persp.className = "b2d-persp";
@@ -155,7 +155,8 @@ function mount(stage, opts) {
   var wrap = stage.closest(".hero-stick");
   var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var px = 0, py = 0, tx = 0, ty = 0;
-  var STEPS = window.matchMedia("(max-width: 900px)").matches ? 1 : 2;
+  /* two whole turns across the pinned range, the same on every screen */
+  var TURNS = 2;
   var raf = 0, lastNow = 0, turnAngle = 0, turnReady = 0;
 
   if (fine && !still) {
@@ -170,27 +171,28 @@ function mount(stage, opts) {
     });
   }
 
-  /* Same turn as the WebGL mark: the angle eases towards a whole-turn target
-     and holds there, so wherever a visitor stops scrolling the mark settles
-     face-on and reads as the mark. */
+  /* Same turn as the WebGL mark: the angle runs through the same dwell curve
+     and eases towards its target, so the mark is always turning while the page
+     scrolls and slows as it crosses the front face. */
   function frame(now) {
     raf = 0;
+    /* the WebGL mark can replace this one in place; stop turning a node that
+       is no longer on the page */
+    if (!mark.isConnected) return;
     if (!lastNow) lastNow = now;
     var dt = Math.min(0.1, (now - lastNow) / 1000);
     lastNow = now;
     var vh = window.innerHeight || 1;
-    var e = 0;
+    var q = 0;
     if (wrap) {
       var travel = Math.max(1, wrap.offsetHeight - vh);
-      var q = Math.max(0, Math.min(1, -wrap.getBoundingClientRect().top / travel));
-      e = q * q * (3 - 2 * q);
+      q = Math.max(0, Math.min(1, -wrap.getBoundingClientRect().top / travel));
     }
+    var e = q * q * (3 - 2 * q);
     px += (tx - px) * 0.06;
     py += (ty - py) * 0.06;
-    var steps = e * STEPS;
-    var stepNo = Math.floor(steps);
-    var inStep = steps - stepNo;
-    var target = (stepNo + (inStep >= HOLD ? 1 : 0)) * Math.PI * 2;
+    var u = q * TURNS;
+    var target = u * Math.PI * 2 - DWELL * Math.sin(u * Math.PI * 2);
     if (!turnReady) {
       turnAngle = target;
       turnReady = 1;
@@ -240,7 +242,6 @@ function mount(stage, opts) {
     }
   }
 
-  box.style.opacity = "1";
   hud.style.opacity = "1";
   if (card) {
     card.style.transition = "opacity 1s ease";

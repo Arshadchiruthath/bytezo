@@ -260,27 +260,42 @@
   }
 })();
 
-/* DEMO 3 — the brand mark. WebGL is the primary path and is fetched only once
-   the hero visual is close, so it never competes with first paint. If the
-   browser cannot create a WebGL context, if the library or the geometry fails,
-   or if the renderer drops out, the same mark is drawn with CSS 3D transforms
-   instead (assets/mark2d.js). Under reduced motion the mark is drawn once and
-   left still. The photo behind it only stays if neither path can build the
-   mark at all. */
+/* DEMO 3 — the brand mark. The hero slot always paints the mark, never the
+   photo: the stylesheet hides the photo, and the CSS mark (assets/mark2d.js) is
+   drawn at once because it needs no library. On a browser that can create a
+   WebGL context the 3D version is fetched once the hero is close, so it never
+   competes with first paint, and it replaces the CSS mark in place when it is
+   ready. If WebGL fails or drops out later, the CSS mark is already there or is
+   rebuilt; the photo comes back only if neither can draw. Under reduced motion
+   the mark is drawn once and left still. */
 (function () {
   'use strict';
   var stage = document.querySelector('.hero-visual');
   if (!stage) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started = false;
-  var cssTried = false;
+  var cssMod = null;
+  var card = stage.querySelector('.hero-card');
+
+  /* The photo is hidden by the stylesheet, so it can never flash in before the
+     mark. This is the only way back to it, and it runs only when neither path
+     could build the mark at all. */
+  function showPhoto() {
+    if (!card) return;
+    card.style.transition = 'opacity .8s ease';
+    card.style.opacity = '1';
+  }
 
   function cssMark() {
-    if (cssTried) return;
-    cssTried = true;
+    if (stage.dataset.b2d) return;
+    if (cssMod) {
+      if (!cssMod.mount(stage, { 'static': reduce })) showPhoto();
+      return;
+    }
     import('/assets/mark2d.js').then(function (m) {
-      m.mount(stage, { 'static': reduce });
-    })['catch'](function () {});
+      cssMod = m;
+      if (!m.mount(stage, { 'static': reduce })) showPhoto();
+    })['catch'](showPhoto);
   }
 
   function canWebGL() {
@@ -296,32 +311,40 @@
     }
   }
 
-  /* no library to fetch and nothing to animate: draw the mark straight away */
-  if (reduce || !canWebGL()) {
-    if (window.requestAnimationFrame) requestAnimationFrame(cssMark);
-    else cssMark();
-    return;
-  }
+  /* The mark is the first thing painted in the slot, on every path: the CSS
+     mark needs no library, so it goes in now, and the WebGL version replaces it
+     in place once the renderer is up. */
+  cssMark();
+  if (reduce) return;
 
-  function go() {
-    if (started) return;
-    started = true;
-    import('/assets/mark.js').then(function (m) {
-      if (m.mount(stage, { onFallback: cssMark }) === false) cssMark();
-    })['catch'](cssMark);
-  }
-  /* never compete with first paint: wait for load, then for idle */
-  function soon() {
-    if (document.readyState === 'complete') {
-      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 });
-      else setTimeout(go, 400);
-    } else {
-      window.addEventListener('load', soon, { once: true });
+  /* Asking for a WebGL context spins one up, which can stall the main thread
+     for a moment on a software renderer. Let the CSS mark paint first. */
+  if (window.requestAnimationFrame) requestAnimationFrame(boot);
+  else boot();
+
+  function boot() {
+    if (!canWebGL()) return;
+
+    function go() {
+      if (started) return;
+      started = true;
+      import('/assets/mark.js').then(function (m) {
+        if (m.mount(stage, { onFallback: cssMark }) === false) cssMark();
+      })['catch'](cssMark);
     }
+    /* never compete with first paint: wait for load, then for idle */
+    function soon() {
+      if (document.readyState === 'complete') {
+        if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 });
+        else setTimeout(go, 400);
+      } else {
+        window.addEventListener('load', soon, { once: true });
+      }
+    }
+    if (!('IntersectionObserver' in window)) { soon(); return; }
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { io.disconnect(); soon(); }
+    }, { rootMargin: '450px' });
+    io.observe(stage);
   }
-  if (!('IntersectionObserver' in window)) { soon(); return; }
-  var io = new IntersectionObserver(function (e) {
-    if (e[0].isIntersecting) { io.disconnect(); soon(); }
-  }, { rootMargin: '450px' });
-  io.observe(stage);
 })();
