@@ -267,36 +267,35 @@
     </section>
 
     <section id="clients" class="black clients">
-      <div class="wrap chead">
-        <div>
-          <h2>Clients</h2>
-          <p>The brands we build for.</p>
-        </div>
-        <div class="cnav">
-          <button class="cbtn" type="button" aria-label="Scroll clients left" aria-controls="crail" data-cdir="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-          </button>
-          <button class="cbtn" type="button" aria-label="Scroll clients right" aria-controls="crail" data-cdir="1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-      </div>
-      <div class="cwrap">
-        <div class="crail" id="crail" tabindex="0" role="region" aria-label="Client logos">
-          <div class="ctrack">
-            <figure><img src="/assets/clients/laproxima.png" alt="Laproxima" loading="lazy" decoding="async" style="--h:24"></figure>
-            <figure><img src="/assets/clients/mamukas.png" alt="Mamuka's Restaurant" loading="lazy" decoding="async" style="--h:30"></figure>
-            <figure><img src="/assets/clients/eastern-trade-links.png" alt="Eastern Trade Links" loading="lazy" decoding="async" style="--h:58"></figure>
-            <figure><img src="/assets/clients/tpm-academy.png" alt="TPM Academy" loading="lazy" decoding="async" style="--h:31"></figure>
-            <figure><img src="/assets/clients/treat-ads.png" alt="Treat Ads" loading="lazy" decoding="async" style="--h:30"></figure>
-            <figure><img src="/assets/clients/ikids.png" alt="iKIDS International School" loading="lazy" decoding="async" style="--h:58"></figure>
-            <figure><img src="/assets/clients/colro.png" alt="Colro" loading="lazy" decoding="async" style="--h:41"></figure>
-            <figure><img src="/assets/clients/shawarma-fusion.png" alt="Shawarma Fusion" loading="lazy" decoding="async" style="--h:47"></figure>
-            <figure><img src="/assets/clients/solinify.png" alt="Solinify" loading="lazy" decoding="async" style="--h:25"></figure>
-            <figure><img src="/assets/clients/physiobee.png" alt="Physiobee" loading="lazy" decoding="async" style="--h:58"></figure>
+      <div class="wrap">
+        <div class="chead">
+          <div>
+            <h2>Clients</h2>
+            <p>The brands we build for.</p>
+          </div>
+          <div class="cnav">
+            <button class="cbtn" type="button" aria-label="Turn the clients ring left" aria-controls="cring" data-cdir="-1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="cbtn" type="button" aria-label="Turn the clients ring right" aria-controls="cring" data-cdir="1">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
-        <span class="cfade" aria-hidden="true"></span>
+        <div class="ring3d" id="cring" tabindex="0" role="region" aria-label="Client logos">
+          <div class="ring3d-stage" id="cringstage">
+            <div class="ring3d-item" style="transform:rotateY(0deg) translateZ(var(--ring-r))"><img src="/assets/clients/laproxima.png" alt="Laproxima" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(36deg) translateZ(var(--ring-r))"><img src="/assets/clients/mamukas.png" alt="Mamuka's Restaurant" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(72deg) translateZ(var(--ring-r))"><img src="/assets/clients/eastern-trade-links.png" alt="Eastern Trade Links" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(108deg) translateZ(var(--ring-r))"><img src="/assets/clients/tpm-academy.png" alt="TPM Academy" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(144deg) translateZ(var(--ring-r))"><img src="/assets/clients/treat-ads.png" alt="Treat Ads" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(180deg) translateZ(var(--ring-r))"><img src="/assets/clients/ikids.png" alt="iKIDS International School" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(216deg) translateZ(var(--ring-r))"><img src="/assets/clients/colro.png" alt="Colro" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(252deg) translateZ(var(--ring-r))"><img src="/assets/clients/shawarma-fusion.png" alt="Shawarma Fusion" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(288deg) translateZ(var(--ring-r))"><img src="/assets/clients/solinify.png" alt="Solinify" decoding="async"></div>
+            <div class="ring3d-item" style="transform:rotateY(324deg) translateZ(var(--ring-r))"><img src="/assets/clients/physiobee.png" alt="Physiobee" decoding="async"></div>
+          </div>
+        </div>
       </div>
     </section>
 
