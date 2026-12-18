@@ -21,8 +21,8 @@
     for (var i = 0; i < items.length; i++) {
       var a = (i * 36 + angle) * Math.PI / 180;
       var face = Math.max(0, Math.cos(a));
-      items[i].style.opacity = (0.18 + 0.82 * Math.pow(face, 1.5)).toFixed(3);
-      items[i].style.filter = face < 0.55 ? 'blur(' + ((0.55 - face) * 3).toFixed(2) + 'px)' : 'none';
+      items[i].style.opacity = (0.34 + 0.66 * Math.pow(face, 1.15)).toFixed(3);
+      items[i].style.filter = face < 0.35 ? 'blur(' + ((0.35 - face) * 2).toFixed(2) + 'px)' : 'none';
     }
   }
 

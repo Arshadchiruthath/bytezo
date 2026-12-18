@@ -1146,7 +1146,7 @@ body { overflow-x: clip; }
 
 
 /* ---------- clients: ten marks on a CSS 3D ring ---------- */
-.clients { padding: clamp(58px, 6.2vw, 92px) 0 clamp(50px, 5.4vw, 76px); }
+.clients { padding: clamp(44px, 4.6vw, 66px) 0 clamp(32px, 3.4vw, 50px); }
 .clients .chead { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 28px; }
 .clients .chead h2 { font-size: clamp(1.45rem, 2.1vw, 1.95rem); letter-spacing: -.01em; }
 .clients .chead p { color: var(--dim-2); font-size: .95rem; margin-top: 8px; }
@@ -1161,9 +1161,9 @@ body { overflow-x: clip; }
 .cbtn:hover { border-color: var(--red); color: var(--red); }
 
 .ring3d {
-  --ring-r: 480px;
-  position: relative; margin-top: clamp(18px, 2.4vw, 34px);
-  height: clamp(260px, 26vw, 380px);
+  --ring-r: 440px;
+  position: relative; margin-top: clamp(2px, .8vw, 12px);
+  height: clamp(150px, 13.5vw, 190px);
   perspective: 1400px; perspective-origin: 50% 48%;
   clip-path: inset(0); overflow: clip; cursor: grab; touch-action: pan-y;
 }
@@ -1171,14 +1171,14 @@ body { overflow-x: clip; }
 .ring3d:focus-visible { outline: 2px solid var(--red); outline-offset: 10px; border-radius: 8px; }
 .ring3d-stage { position: absolute; inset: 0; transform-style: preserve-3d; will-change: transform; }
 .ring3d-item {
-  position: absolute; top: 50%; left: 50%; width: 150px; height: 96px;
-  margin: -48px 0 0 -75px; display: grid; place-items: center;
+  position: absolute; top: 50%; left: 50%; width: 150px; height: 90px;
+  margin: -45px 0 0 -75px; display: grid; place-items: center;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.ring3d-item img { max-width: 100%; max-height: 52px; width: auto; height: auto; display: block; }
+.ring3d-item img { max-width: 100%; max-height: 50px; width: auto; height: auto; display: block; }
 @media (max-width: 700px) {
   .cnav { display: none; }
-  .ring3d { --ring-r: 210px; perspective: 760px; height: 230px; }
-  .ring3d-item { width: 92px; height: 60px; margin: -30px 0 0 -46px; }
-  .ring3d-item img { max-height: 30px; }
+  .ring3d { --ring-r: 180px; perspective: 700px; height: 128px; }
+  .ring3d-item { width: 78px; height: 54px; margin: -27px 0 0 -39px; }
+  .ring3d-item img { max-height: 28px; }
 }
