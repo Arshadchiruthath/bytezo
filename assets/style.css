@@ -1452,3 +1452,61 @@ body { overflow-x: clip; }
   .rebuy > div { display: block; }
   .rebuy b { display: block; margin-bottom: 6px; }
 }
+
+/* ---------- blog: when a phone photo is enough ---------- */
+/* Two lights, drawn: one window off to the side, one tube above the table.
+   The shadow is the whole argument, so it is drawn where it actually falls. */
+.lightfig {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 380px));
+  gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(26px, 3vw, 40px); max-width: 830px;
+  justify-content: start;
+}
+.lightfig figure { margin: 0; }
+.lightfig svg {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--line); border-radius: 14px; background: #0b0b10;
+}
+.lightfig figcaption { margin-top: 14px; font-size: .9rem; line-height: 1.6; color: var(--dim-2); }
+.lightfig figcaption b { color: #fff; font-weight: 600; }
+
+/* the same white plate under three lights */
+.plates {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: clamp(12px, 1.6vw, 18px); margin: clamp(24px, 2.8vw, 34px) 0 0; max-width: 620px;
+}
+.plates > div { margin: 0; }
+.plates i { display: block; aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid rgba(255, 255, 255, .14); }
+.plates b { display: block; margin-top: 10px; font: 600 .9rem/1.2 var(--body); color: #fff; }
+.plates span { display: block; margin-top: 4px; font-size: .82rem; line-height: 1.45; color: var(--dim-2); }
+.plates figcaption { grid-column: 1 / -1; margin-top: 6px; font-size: .9rem; line-height: 1.6; color: var(--dim-2); }
+.plates figcaption b { display: inline; margin: 0; font: inherit; color: #fff; font-weight: 600; }
+
+/* one file, five slots: every frame is the same photograph, cropped */
+.crops { display: flex; align-items: flex-end; flex-wrap: wrap; gap: clamp(12px, 2vw, 22px); margin-top: clamp(26px, 3vw, 40px); }
+.crops figure { margin: 0; }
+.crops img { display: block; height: 138px; width: auto; border-radius: 8px; border: 1px solid var(--line); }
+.crops .bad img { border-color: rgba(232, 66, 66, .8); }
+.crops figcaption {
+  margin-top: 10px; font: 600 .72rem/1.4 var(--body);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--dim-2);
+}
+.crops .bad figcaption { color: var(--red); }
+.crops-note { margin-top: 24px; max-width: 66ch; font-size: .92rem; line-height: 1.65; color: var(--dim-2); }
+.crops-note b { color: #fff; font-weight: 600; }
+
+/* ten client files, each in the same box: the frame makes the set */
+.sets { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 1.2vw, 14px); margin: 0; max-width: 830px; }
+.sets > div {
+  display: grid; place-items: center; height: 84px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface);
+}
+.sets img { display: block; max-width: 100%; max-height: 40px; width: auto; height: auto; }
+.sets figcaption { grid-column: 1 / -1; margin-top: 8px; font-size: .9rem; line-height: 1.6; color: var(--dim-2); }
+.sets figcaption b { color: #fff; font-weight: 600; }
+
+@media (max-width: 640px) {
+  .sets { grid-template-columns: repeat(3, 1fr); }
+  .sets > div { height: 72px; padding: 10px; }
+  .plates { grid-template-columns: 1fr 1fr; }
+  .crops img { height: 104px; }
+}
