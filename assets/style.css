@@ -1182,3 +1182,18 @@ body { overflow-x: clip; }
   .ring3d-item { width: 78px; height: 54px; margin: -27px 0 0 -39px; }
   .ring3d-item img { max-height: 28px; }
 }
+
+/* ---------- blog: article body ---------- */
+/* prose bold lead-ins read at full strength, like the card headings */
+.prose b, .prose strong { color: #fff; font-weight: 600; }
+/* numbered lists keep the red marker language of .steps, inline */
+.prose ol { list-style: none; margin: 18px 0 0; padding: 0; counter-reset: po; }
+.prose ol + p { margin-top: 18px; }
+.prose ol + h2 { margin-top: 54px; }
+.prose ol li { counter-increment: po; margin-top: 12px; padding-left: 30px; }
+.prose ol li::before {
+  content: counter(po) ".";
+  position: static; width: auto; height: auto; border-radius: 0; box-shadow: none; background: none;
+  float: left; margin-left: -30px;
+  font: 700 1rem/1.7 var(--head); color: var(--red);
+}
