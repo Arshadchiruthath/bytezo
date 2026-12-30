@@ -1234,3 +1234,38 @@ body { overflow-x: clip; }
   float: left; margin-left: -30px;
   font: 700 1rem/1.7 var(--head); color: var(--red);
 }
+/* ---------- blog: the request and the brief, side by side ---------- */
+.brief-pair {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 390px));
+  gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(26px, 3vw, 40px); max-width: 830px;
+  justify-content: start;
+}
+.brief-pair figure { margin: 0; }
+.brief {
+  position: relative; height: 100%;
+  padding: clamp(22px, 2.6vw, 30px);
+  border: 1px solid rgba(255, 255, 255, .14); border-radius: 14px;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(232, 66, 66, .16), transparent 62%),
+    #08080b;
+}
+.brief .b-tag {
+  display: block; font: 700 .72rem/1 var(--head);
+  letter-spacing: .16em; text-transform: uppercase; color: var(--red);
+}
+.brief .b-msg {
+  margin: 18px 0 0; padding: 14px 16px;
+  border-radius: 14px 14px 14px 4px;
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .08);
+  color: #fff; font-size: .96rem; line-height: 1.55;
+}
+.brief .b-meta { margin: 14px 0 0; color: var(--dim-2); font-size: .86rem; line-height: 1.55; }
+.brief dl { margin: 18px 0 0; display: grid; gap: 13px; }
+.brief dl > div { display: block; }
+.brief dt {
+  font: 600 .7rem/1.6 var(--body); letter-spacing: .1em;
+  text-transform: uppercase; color: var(--dim-2); margin-bottom: 2px;
+}
+.brief dd { margin: 0; color: #fff; font-size: .93rem; line-height: 1.5; }
+.brief-pair figcaption { margin-top: 14px; font-size: .9rem; line-height: 1.6; color: var(--dim-2); }
+.brief-pair figcaption b { color: #fff; font-weight: 600; }
