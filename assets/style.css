@@ -989,6 +989,10 @@ h2::before {
   .svc .row:nth-child(5) .thumb, .hub a:nth-child(5) .thumb, .cards > div:nth-child(5) .thumb { background-position: 50% 34%; }
   .svc .row:nth-child(6) .thumb, .hub a:nth-child(6) .thumb, .cards > div:nth-child(6) .thumb { background-position: 94% 58%; }
   .cards > div:nth-child(7) .thumb { background-position: 38% 12%; }
+  .hub a:nth-child(7) .thumb { background-position: 38% 12%; }
+  .hub a:nth-child(8) .thumb { background-position: 66% 62%; }
+  .hub a:nth-child(9) .thumb { background-position: 22% 44%; }
+  .hub a:nth-child(10) .thumb { background-position: 84% 40%; }
   .cards > div:nth-child(8) .thumb { background-position: 66% 62%; }
 
   /* ---- tilt toward the pointer ---- */
