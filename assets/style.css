@@ -1358,13 +1358,13 @@ body { overflow-x: clip; }
   border: 1px solid var(--line); border-radius: 14px; background: var(--surface);
 }
 .places .box {
-  height: 100%; display: grid; place-items: center; padding: 8px;
+  display: grid; place-items: center; padding: 8px; max-width: 100%; max-height: 100%;
   border: 1px solid rgba(255, 255, 255, .45); border-radius: 6px; background: rgba(232, 66, 66, .12);
 }
 .places .box span { font: 700 .72rem/1.35 var(--head); letter-spacing: .08em; text-transform: uppercase; color: #fff; text-align: center; }
-.places .tall { aspect-ratio: 9 / 16; }
-.places .square { aspect-ratio: 1 / 1; }
-.places .wide { aspect-ratio: 16 / 9; }
+.places .tall { height: 100%; aspect-ratio: 9 / 16; }
+.places .square { height: 100%; aspect-ratio: 1 / 1; }
+.places .wide { width: 100%; aspect-ratio: 16 / 9; }
 .places figcaption { margin-top: 12px; font-size: .9rem; line-height: 1.6; color: var(--dim-2); }
 .places figcaption b { color: #fff; font-weight: 600; }
 
