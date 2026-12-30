@@ -905,6 +905,43 @@ h2::before {
 .hub span { display: block; font-size: .94rem; color: var(--dim); max-width: 40ch; }
 .hub em { display: block; margin-top: 14px; font-style: normal; font-weight: 600; font-size: .88rem; color: var(--red); }
 
+/* ---- brand system card (blog: what a brand system contains) ---- */
+.brandsheet {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: clamp(12px, 1.4vw, 18px); margin-top: clamp(26px, 3vw, 40px); max-width: 880px;
+}
+.brandsheet > div {
+  display: flex; flex-direction: column; gap: 14px; justify-content: space-between;
+  min-height: 178px; padding: clamp(18px, 2vw, 24px);
+  border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .03);
+}
+.brandsheet .bs-cap {
+  display: block; margin-top: auto; color: var(--dim-2);
+  font: 600 .7rem/1.3 var(--body); letter-spacing: .15em; text-transform: uppercase;
+}
+.brandsheet .bs-mark {
+  display: block; color: #fff; font: 700 clamp(1.5rem, 2.8vw, 2rem)/1 var(--head); letter-spacing: .04em;
+}
+.brandsheet .bs-chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.brandsheet .bs-chips > div { display: grid; gap: 7px; }
+.brandsheet .bs-chips i {
+  display: block; aspect-ratio: 1 / 1; border-radius: 9px; border: 1px solid rgba(255, 255, 255, .16);
+}
+.brandsheet .bs-chips span { color: var(--dim-2); font: 500 .66rem/1.2 var(--body); letter-spacing: .01em; }
+.brandsheet .bs-type b { display: block; color: #fff; font: 700 clamp(2rem, 3.2vw, 2.6rem)/1 var(--head); }
+.brandsheet .bs-type span { display: block; margin-top: 7px; color: var(--dim); font: 400 .84rem/1.45 var(--body); }
+.brandsheet .bs-draw { display: block; width: 100%; height: auto; margin: auto 0; color: var(--red); }
+.brandsheet-note {
+  margin-top: 20px; max-width: 64ch; color: var(--dim); font-size: .96rem; line-height: 1.65;
+}
+.brandsheet-note b { color: #fff; font-weight: 600; }
+@media (max-width: 520px) {
+  .brandsheet { grid-template-columns: 1fr; }
+  .brandsheet > div { min-height: 0; }
+  .brandsheet .bs-chips i { aspect-ratio: auto; height: 44px; }
+  .brandsheet .bs-chips span { font-size: .7rem; }
+}
+
 /* ================= motion layer (v2) ================= */
 .thumb { display: none; }
 /* Every rule here is inside no-preference, so a reduced-motion visitor gets
