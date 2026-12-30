@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Why your Malayalam poster breaks on a phone | BYTEZO</title>
+  <meta name="description" content="A poster drawn at 1080 pixels is read at about 390. What that does to Malayalam type on a phone: line height, conjuncts, fallback fonts, and how to set a poster that survives.">
+  <link rel="canonical" href="https://bytezo.vercel.app/blog/why-your-malayalam-poster-breaks-on-a-phone/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="google-site-verification" content="uIzSK_I8MctdV9QJIToYCdUhJ35KuMw-qHEZDbVNT74">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="BYTEZO">
+  <meta property="og:title" content="Why your Malayalam poster breaks on a phone">
+  <meta property="og:description" content="A poster drawn at 1080 pixels is read at about 390. What that does to Malayalam type on a phone: line height, conjuncts, fallback fonts, and how to set a poster that survives.">
+  <meta property="og:url" content="https://bytezo.vercel.app/blog/why-your-malayalam-poster-breaks-on-a-phone/">
+  <meta property="og:image" content="https://bytezo.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Why your Malayalam poster breaks on a phone">
+  <meta name="twitter:description" content="A poster drawn at 1080 pixels is read at about 390. What that does to Malayalam type on a phone: line height, conjuncts, fallback fonts, and how to set a poster that survives.">
+  <meta name="twitter:image" content="https://bytezo.vercel.app/og-image.png">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#E84242">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why your Malayalam poster breaks on a phone",
+  "description": "A poster drawn at 1080 pixels is read at about 390. What that does to Malayalam type on a phone: line height, conjuncts, fallback fonts, and how to set a poster that survives.",
+  "author": { "@type": "Organization", "name": "Bytezo" },
+  "publisher": { "@type": "Organization", "name": "Bytezo" },
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "mainEntityOfPage": "https://bytezo.vercel.app/blog/why-your-malayalam-poster-breaks-on-a-phone/"
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://bytezo.vercel.app/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "https://bytezo.vercel.app/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Why your Malayalam poster breaks on a phone",
+      "item": "https://bytezo.vercel.app/blog/why-your-malayalam-poster-breaks-on-a-phone/"
+    }
+  ]
+}
+  </script>
+
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+
+<body>
+  <header class="hdr" id="hdr">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Bytezo home"><img
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI0OC4zMiAyMTYuNzkgMzQ1LjEzIDE2MC45OCI+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNIDI4NS42MDE1NjIgMjkxLjE2Nzk2OSBDIDI4NC40NTcwMzEgMjg5LjE5NTMxMiAyODIuNzgxMjUgMjg3Ljk4MDQ2OSAyODAuNTY2NDA2IDI4Ny41MzEyNSBDIDI3OC4zNTE1NjIgMjg3LjA4MjAzMSAyNzQuNjc1NzgxIDI4Ni44NTE1NjIgMjY5LjUzNTE1NiAyODYuODUxNTYyIEwgMjY4LjI1IDI4Ni44NTE1NjIgTCAyNjguMjUgMzY0LjQ4NDM3NSBDIDI3NC4xMDU0NjkgMzY0LjQ4NDM3NSAyNzguMzIwMzEyIDM2NC4yNjE3MTkgMjgwLjg5MDYyNSAzNjMuODA4NTk0IEMgMjgzLjQ1NzAzMSAzNjMuMzU5Mzc1IDI4NS4xNzE4NzUgMzYyLjQyNTc4MSAyODYuMDI3MzQ0IDM2MS4wMTU2MjUgQyAyODYuODg2NzE5IDM1OS42MDkzNzUgMjg3LjMxNjQwNiAzNTcuMjY5NTMxIDI4Ny4zMTY0MDYgMzUzLjk5NjA5NCBMIDI4Ny4zMTY0MDYgMzAxLjA2MjUgQyAyODcuMzE2NDA2IDI5Ni40Mzc1IDI4Ni43NDIxODggMjkzLjE0MDYyNSAyODUuNjAxNTYyIDI5MS4xNjc5NjkgTSAyODcuMzE2NDA2IDI0MC42Nzk2ODggQyAyODcuMzE2NDA2IDIzNy40MTQwNjIgMjg2Ljg4NjcxOSAyMzUuMDcwMzEyIDI4Ni4wMjczNDQgMjMzLjY2MDE1NiBDIDI4NS4xNzE4NzUgMjMyLjI1MzkwNiAyODMuNDU3MDMxIDIzMS4zMjQyMTkgMjgwLjg5MDYyNSAyMzAuODcxMDk0IEMgMjc4LjMyMDMxMiAyMzAuNDIxODc1IDI3NC4xMDU0NjkgMjMwLjE5NTMxMiAyNjguMjUgMjMwLjE5NTMxMiBMIDI2OC4yNSAyNzMuNjYwMTU2IEwgMjc2LjM5MDYyNSAyNzMuNjYwMTU2IEMgMjgxLjI0MjE4OCAyNzMuNjYwMTU2IDI4NC4yODEyNSAyNzIuNzAzMTI1IDI4NS40OTYwOTQgMjcwLjc4NTE1NiBDIDI4Ni43MDcwMzEgMjY4Ljg2NzE4OCAyODcuMzE2NDA2IDI2Ni4yNzczNDQgMjg3LjMxNjQwNiAyNjMuMDAzOTA2IFogTSAyNzQuODkwNjI1IDIxNy4wMDM5MDYgQyAyODYuNDU3MDMxIDIxNy4wMDM5MDYgMjk0Ljc3NzM0NCAyMTguNTgyMDMxIDI5OS44NDc2NTYgMjIxLjczODI4MSBDIDMwNC45MTc5NjkgMjI0Ljg5NDUzMSAzMDcuNDUzMTI1IDIyOS45Njg3NSAzMDcuNDUzMTI1IDIzNi45NjA5MzggTCAzMDcuNDUzMTI1IDI2Mi44MzU5MzggQyAzMDcuNDUzMTI1IDI3MC4yNzczNDQgMzA0LjMxMjUgMjc1LjY5MTQwNiAyOTguMDI3MzQ0IDI3OS4wNzQyMTkgQyAzMDQuMzEyNSAyODIuOTEwMTU2IDMwNy40NTMxMjUgMjg4Ljc2OTUzMSAzMDcuNDUzMTI1IDI5Ni42NjQwNjIgTCAzMDcuNDUzMTI1IDM1Ny43MTg3NSBDIDMwNy40NTMxMjUgMzY0LjcxMDkzOCAzMDQuOTE3OTY5IDM2OS43ODUxNTYgMjk5Ljg0NzY1NiAzNzIuOTQxNDA2IEMgMjk0Ljc3NzM0NCAzNzYuMDk3NjU2IDI4Ni40NTcwMzEgMzc3LjY3NTc4MSAyNzQuODkwNjI1IDM3Ny42NzU3ODEgTCAyNDguMzI0MjE5IDM3Ny42NzU3ODEgTCAyNDguMzI0MjE5IDIxNy4wMDM5MDYgWiBNIDI3NC44OTA2MjUgMjE3LjAwMzkwNiAgTSAzNTEuNTMxMjUgMjE3LjAwMzkwNiBMIDM3MS42NzE4NzUgMjE3LjAwMzkwNiBMIDM3MS42NzE4NzUgMzUzLjY4NzUgQyAzNzEuNjcxODc1IDM2Mi4yNDYwOTQgMzY4LjcwNzAzMSAzNjguMzg2NzE5IDM2Mi43ODEyNSAzNzIuMTAxNTYyIEMgMzU2Ljg1MTU2MiAzNzUuODE2NDA2IDM0OS42MDU0NjkgMzc3LjY3NTc4MSAzNDEuMDM1MTU2IDM3Ny42NzU3ODEgQyAzMzIuMTc5Njg4IDM3Ny42NzU3ODEgMzIzLjI1MzkwNiAzNzUuMTk5MjE5IDMxNC4yNTc4MTIgMzcwLjI0MjE4OCBMIDMyMS45Njg3NSAzNTguMjQ2MDk0IEMgMzI1LjI1MzkwNiAzNjAuMTYwMTU2IDMyOC4xNDQ1MzEgMzYxLjUxMTcxOSAzMzAuNjQ4NDM4IDM2Mi4zMDA3ODEgQyAzMzMuMTQwNjI1IDM2My4wODk4NDQgMzM1LjY3OTY4OCAzNjMuNDg0Mzc1IDMzOC4yNSAzNjMuNDg0Mzc1IEMgMzQzLjM5NDUzMSAzNjMuNDg0Mzc1IDM0Ni44OTA2MjUgMzYyLjUyNzM0NCAzNDguNzQ2MDk0IDM2MC42MTMyODEgQyAzNTAuNjAxNTYyIDM1OC42OTUzMTIgMzUxLjUzMTI1IDM1NS45Mzc1IDM1MS41MzEyNSAzNTIuMzM1OTM4IEwgMzUxLjUzMTI1IDM0MS4wMTU2MjUgTCAzNDYuNjA1NDY5IDM0Mi4wMjczNDQgQyAzNDEuMTc1NzgxIDM0My4xNTYyNSAzMzYuOTY0ODQ0IDM0My43MTg3NSAzMzMuOTY0ODQ0IDM0My43MTg3NSBDIDMyNi41MzkwNjIgMzQzLjcxODc1IDMyMS4xMDkzNzUgMzQyLjE0MDYyNSAzMTcuNjgzNTk0IDMzOC45ODgyODEgQyAzMTQuMjU3ODEyIDMzNS44MzU5MzggMzEyLjU0Mjk2OSAzMzAuNTk3NjU2IDMxMi41NDI5NjkgMzIzLjI3MzQzOCBMIDMxMi41NDI5NjkgMjE3LjAwMzkwNiBMIDMzMi40NjQ4NDQgMjE3LjAwMzkwNiBMIDMzMi40NjQ4NDQgMzIwLjQwMjM0NCBDIDMzMi40NjQ4NDQgMzIzLjQ0NTMxMiAzMzMuMDcwMzEyIDMyNS42OTkyMTkgMzM0LjI4NTE1NiAzMjcuMTYwMTU2IEMgMzM1LjUgMzI4LjYyNSAzMzcuNjA5Mzc1IDMyOS4zNTkzNzUgMzQwLjYwOTM3NSAzMjkuMzU5Mzc1IEMgMzQyLjg5MDYyNSAzMjkuMzU5Mzc1IDM0NS4xMDU0NjkgMzI5LjA3ODEyNSAzNDcuMjQ2MDk0IDMyOC41MTE3MTkgQyAzNDkuMzkwNjI1IDMyNy45NDkyMTkgMzUwLjgxNjQwNiAzMjcuNTU4NTk0IDM1MS41MzEyNSAzMjcuMzI4MTI1IFogTSAzNTEuNTMxMjUgMjE3LjAwMzkwNiAgTSA0MTMuMTc5Njg4IDM2My4xMzY3MTkgTCA0MTMuMTc5Njg4IDM3Ny42NzU3ODEgTCA0MDIuNDY4NzUgMzc3LjY3NTc4MSBDIDM5Mi42MTMyODEgMzc3LjY3NTc4MSAzODUuODY3MTg4IDM3NS41IDM4Mi4yMjI2NTYgMzcxLjE0NDUzMSBDIDM3OC41ODIwMzEgMzY2Ljc4OTA2MiAzNzYuNzYxNzE5IDM2MC4xMzI4MTIgMzc2Ljc2MTcxOSAzNTEuMTcxODc1IEwgMzc2Ljc2MTcxOSAyMTcuMDAzOTA2IEwgMzk2LjY4MzU5NCAyMTcuMDAzOTA2IEwgMzk2LjY4MzU5NCAyMzkuNjQwNjI1IEwgNDEwLjYwOTM3NSAyMzkuNjQwNjI1IEwgNDEwLjYwOTM3NSAyNTMuOTk2MDk0IEwgMzk2LjY4MzU5NCAyNTMuOTk2MDk0IEwgMzk2LjY4MzU5NCAzNTAuNDM3NSBDIDM5Ni42ODM1OTQgMzUxLjE3MTg3NSAzOTYuNjQ0NTMxIDM1Mi45NTMxMjUgMzk2LjU3ODEyNSAzNTUuNzczNDM4IEMgMzk2LjUgMzU4LjU5NzY1NiAzOTcuMjg5MDYyIDM2MC41MzEyNSAzOTguOTMzNTk0IDM2MS41NzAzMTIgQyA0MDAuNTc0MjE5IDM2Mi42MTMyODEgNDAzLjI1MzkwNiAzNjMuMTM2NzE5IDQwNi45Njg3NSAzNjMuMTM2NzE5IFogTSA0MTMuMTc5Njg4IDM2My4xMzY3MTkgIE0gNDU0Ljg5ODQzOCAyNzguNzM0Mzc1IEwgNDU0Ljg5ODQzOCAyNDQuOTEwMTU2IEMgNDU0Ljg5ODQzOCAyMzcuNDQxNDA2IDQ1MS44OTg0MzggMjMzLjcwMzEyNSA0NDUuOTAyMzQ0IDIzMy43MDMxMjUgTCA0NDUuMjYxNzE5IDIzMy43MDMxMjUgQyA0NDEuODMyMDMxIDIzMy43MDMxMjUgNDM5LjQwMjM0NCAyMzQuOTAyMzQ0IDQzNy45NzY1NjIgMjM3LjI5Njg3NSBDIDQzNi41NDY4NzUgMjM5LjY5NTMxMiA0MzUuODMyMDMxIDI0My40Mjk2ODggNDM1LjgzMjAzMSAyNDguNTAzOTA2IEwgNDM1LjgzMjAzMSAyNzguNzM0Mzc1IFogTSA0NjcuMjE4NzUgMjI0LjE5MTQwNiBDIDQ3Mi40Mjk2ODggMjI4Ljg0Mzc1IDQ3NS4wMzkwNjIgMjM2LjQ1MzEyNSA0NzUuMDM5MDYyIDI0Ny4wMjM0MzggTCA0NzUuMDM5MDYyIDI5NS4yMjY1NjIgTCA0MzUuODMyMDMxIDI5NS4yMjY1NjIgTCA0MzUuODMyMDMxIDM0Ni4zODY3MTkgQyA0MzUuODMyMDMxIDM1MS4zMjAzMTIgNDM2LjU0Njg3NSAzNTQuOTg0Mzc1IDQzNy45NzY1NjIgMzU3LjM4MjgxMiBDIDQzOS40MDIzNDQgMzU5Ljc4MTI1IDQ0MS44MzIwMzEgMzYwLjk3NjU2MiA0NDUuMjYxNzE5IDM2MC45NzY1NjIgTCA0NDUuOTAyMzQ0IDM2MC45NzY1NjIgQyA0NDkuMDQyOTY5IDM2MC45NzY1NjIgNDUxLjMyODEyNSAzNjAuMDkzNzUgNDUyLjc1NzgxMiAzNTguMzMyMDMxIEMgNDU0LjE4MzU5NCAzNTYuNTcwMzEyIDQ1NC44OTg0MzggMzUzLjc4NTE1NiA0NTQuODk4NDM4IDM0OS45ODA0NjkgTCA0NTQuODk4NDM4IDMwOC4zMzU5MzggTCA0NzUuMDM5MDYyIDMwOC4zMzU5MzggTCA0NzUuMDM5MDYyIDM0Ny44NjcxODggQyA0NzUuMDM5MDYyIDM1OC4zMDA3ODEgNDcyLjQ2ODc1IDM2NS44MzU5MzggNDY3LjMyODEyNSAzNzAuNDg4MjgxIEMgNDYyLjE4MzU5NCAzNzUuMTQwNjI1IDQ1NS40Njg3NSAzNzcuNTM1MTU2IDQ0Ny4xODc1IDM3Ny42NzU3ODEgTCA0NDQuNDAyMzQ0IDM3Ny42NzU3ODEgQyA0MzUuODMyMDMxIDM3Ny42NzU3ODEgNDI4Ljk0MTQwNiAzNzQuODk0NTMxIDQyMy43MzA0NjkgMzY5LjMyNDIxOSBDIDQxOC41MTU2MjUgMzYzLjc1NzgxMiA0MTUuOTEwMTU2IDM1Ni4zOTg0MzggNDE1LjkxMDE1NiAzNDcuMjM0Mzc1IEwgNDE1LjkxMDE1NiAyNDcuNjU2MjUgQyA0MTUuOTEwMTU2IDIzOC40OTYwOTQgNDE4LjUxNTYyNSAyMzEuMDk3NjU2IDQyMy43MzA0NjkgMjI1LjQ2MDkzOCBDIDQyOC45NDE0MDYgMjE5LjgyNDIxOSA0MzUuODMyMDMxIDIxNy4wMDM5MDYgNDQ0LjQwMjM0NCAyMTcuMDAzOTA2IEwgNDQ3LjE4NzUgMjE3LjAwMzkwNiBDIDQ1NS4zMjgxMjUgMjE3LjE0NDUzMSA0NjIuMDAzOTA2IDIxOS41MzkwNjIgNDY3LjIxODc1IDIyNC4xOTE0MDYgIE0gNTMxLjA2MjUgMjE3LjAwMzkwNiBMIDQ5OC43MTA5MzggMzYwLjk2ODc1IEwgNTMxLjI3MzQzOCAzNjAuOTY4NzUgTCA1MzEuMjczNDM4IDM3Ny42NzU3ODEgTCA0NzguNTc0MjE5IDM3Ny42NzU3ODEgTCA0NzguNTc0MjE5IDM2MC45Njg3NSBMIDUwNy4wNjY0MDYgMjMzLjcxMDkzOCBMIDQ3OC4zNTkzNzUgMjMzLjcxMDkzOCBMIDQ3OC4zNTkzNzUgMjE3LjAwMzkwNiBaIE0gNTMxLjA2MjUgMjE3LjAwMzkwNiAgTSA1NzMuNTMxMjUgMzQ1LjYzNjcxOSBMIDU5My40NTMxMjUgMzQ1LjYzNjcxOSBMIDU5My40NTMxMjUgMjQ4LjkxNzk2OSBMIDU3My41MzEyNSAyNDguOTE3OTY5IFogTSA1NzMuNTMxMjUgMzQ1LjYzNjcxOSAgTSA1NzMuNDQ5MjE5IDM0OC45NzI2NTYgTCA1OTMuNDE0MDYyIDM0OC45NzI2NTYgQyA1OTMuMDc0MjE5IDM1Ny4yNjk1MzEgNTkwLjQ4MDQ2OSAzNjQuMDQ2ODc1IDU4NS42MzY3MTkgMzY5LjI4OTA2MiBDIDU4MC40MjE4NzUgMzc0LjkzNzUgNTczLjUzMTI1IDM3Ny43NjU2MjUgNTY0Ljk2NDg0NCAzNzcuNzY1NjI1IEwgNTYxLjUzNTE1NiAzNzcuNzY1NjI1IEMgNTUyLjk2NDg0NCAzNzcuNzY1NjI1IDU0Ni4wNzQyMTkgMzc0LjkzNzUgNTQwLjg1OTM3NSAzNjkuMjg5MDYyIEMgNTM1LjY0NDUzMSAzNjMuNjQ0NTMxIDUzMy4wNDI5NjkgMzU2LjIyNjU2MiA1MzMuMDQyOTY5IDM0Ny4wNTA3ODEgTCA1MzMuMDQyOTY5IDI0Ny40OTYwOTQgQyA1MzMuMDQyOTY5IDIzOC4zMjAzMTIgNTM1LjY0NDUzMSAyMzAuOTA2MjUgNTQwLjg1OTM3NSAyMjUuMjU3ODEyIEMgNTQ2LjA3NDIxOSAyMTkuNjEzMjgxIDU1Mi45NjQ4NDQgMjE2Ljc4NTE1NiA1NjEuNTM1MTU2IDIxNi43ODUxNTYgTCA1NjQuOTY0ODQ0IDIxNi43ODUxNTYgQyA1NzMuNTMxMjUgMjE2Ljc4NTE1NiA1ODAuNDIxODc1IDIxOS42MTMyODEgNTg1LjYzNjcxOSAyMjUuMjU3ODEyIEMgNTkwLjQ4MDQ2OSAyMzAuNTA3ODEyIDU5My4wNzQyMTkgMjM3LjI4NTE1NiA1OTMuNDE0MDYyIDI0NS41ODIwMzEgTCA1NzMuNDU3MDMxIDI0NS41ODIwMzEgQyA1NzMuMjMwNDY5IDI0MS44Nzg5MDYgNTcyLjU0Mjk2OSAyMzkuMDU4NTk0IDU3MS4zODY3MTkgMjM3LjExNzE4OCBDIDU2OS45NjA5MzggMjM0LjcyMjY1NiA1NjcuNTMxMjUgMjMzLjUxNTYyNSA1NjQuMTA1NDY5IDIzMy41MTU2MjUgTCA1NjIuMzkwNjI1IDIzMy41MTU2MjUgQyA1NTguOTYwOTM4IDIzMy41MTU2MjUgNTU2LjUzNTE1NiAyMzQuNzIyNjU2IDU1NS4xMDU0NjkgMjM3LjExNzE4OCBDIDU1My45NTMxMjUgMjM5LjA1ODU5NCA1NTMuMjY1NjI1IDI0MS44Nzg5MDYgNTUzLjAzOTA2MiAyNDUuNTgyMDMxIEMgNTUyLjk5MjE4OCAyNDYuNDU3MDMxIDU1Mi45NjQ4NDQgMjQ3LjM3NSA1NTIuOTY0ODQ0IDI0OC4zNDM3NSBMIDU1Mi45NjQ4NDQgMzQ2LjIwMzEyNSBDIDU1Mi45NjQ4NDQgMzQ3LjE3NTc4MSA1NTIuOTkyMTg4IDM0OC4wOTc2NTYgNTUzLjA0Njg3NSAzNDguOTcyNjU2IEMgNTUzLjI2NTYyNSAzNTIuNjY3OTY5IDU1My45NTMxMjUgMzU1LjQ4ODI4MSA1NTUuMTA1NDY5IDM1Ny40Mjk2ODggQyA1NTYuNTM1MTU2IDM1OS44MjgxMjUgNTU4Ljk2MDkzOCAzNjEuMDMxMjUgNTYyLjM5MDYyNSAzNjEuMDMxMjUgTCA1NjQuMTA1NDY5IDM2MS4wMzEyNSBDIDU2Ny41MzEyNSAzNjEuMDMxMjUgNTY5Ljk2MDkzOCAzNTkuODI4MTI1IDU3MS4zODY3MTkgMzU3LjQyOTY4OCBDIDU3Mi41NDI5NjkgMzU1LjQ4ODI4MSA1NzMuMjMwNDY5IDM1Mi42Njc5NjkgNTczLjQ0OTIxOSAzNDguOTcyNjU2ICIvPjwvc3ZnPg=="
+          alt="Bytezo"></a>
+      <nav class="nav" aria-label="Main"><a href="/#about">About</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a
+          href="/#approach">Approach</a><a href="/#why">Why Bytezo</a><a href="/#contact">Contact</a></nav>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu">
+        <span class="burger-box"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="mnav" id="mnav">
+      <nav aria-label="Mobile"><a href="/#about">About</a><a href="/services/">Services</a><a href="/blog/">Blog</a><a
+          href="/#approach">Approach</a><a href="/#why">Why Bytezo</a><a href="/#contact">Contact</a></nav>
+      <a class="mnav-wa" href="https://wa.me/919447071972">Chat on WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="pagehero red">
+      <svg class="circuit" viewBox="0 0 600 400" fill="none" stroke="#fff" stroke-width="3"
+              aria-hidden="true">
+              <path d="M0 340H180L230 290H420L470 240H600" />
+              <path d="M0 260H110L160 210H340L390 160H600" />
+              <path d="M120 400V330L170 280V200L220 150H600" />
+              <path d="M300 400V350L350 300H600" />
+              <path d="M420 400V310" />
+              <g fill="#E84242">
+                <circle cx="230" cy="290" r="7" />
+                <circle cx="470" cy="240" r="7" />
+                <circle cx="160" cy="210" r="7" />
+                <circle cx="390" cy="160" r="7" />
+                <circle cx="220" cy="150" r="7" />
+                <circle cx="350" cy="300" r="7" />
+                <circle cx="420" cy="310" r="7" />
+              </g>
+              <rect x="500" y="90" width="70" height="70" rx="8" fill="#E84242" />
+            </svg>
+      <div class="wrap">
+        <nav class="crumb" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog/">Blog</a><span>/</span><span aria-current="page">Malayalam type on a phone</span></nav>
+        <h1>Why your Malayalam poster breaks on a phone</h1>
+        <p class="lead">You drew it at 1080 pixels wide and it looked right. It is read at about 390, on a screen the
+          size of a palm, and Malayalam has more to lose at that size than Latin does.</p>
+        <p class="crumb" style="margin:26px 0 0"><span>Published 31 December 2026</span></p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <p>A poster that looks correct on a monitor and turns to mush on a phone is not a bad design. It is a design
+          that was decided at the wrong size. The type was chosen on a 27-inch screen, the leading was set for a Latin
+          line, and the file left the studio without anyone opening it at the size a customer will actually see.</p>
+        <p>In Malayalam there is a second thing working against you, and it is the script itself rather than the
+          drawing. This is the order in which a poster fails, and what to do at each step.</p>
+
+        <h2>The size you drew it is not the size it is read</h2>
+        <p>A 4:5 poster leaves your computer at 1080 × 1350 pixels. In a feed on a 6-inch phone it is drawn about 390
+          pixels wide, a little wider on some Android screens. That is a scale of roughly 0.36.</p>
+        <p>So the numbers in your file are not the numbers anyone sees. A 48-pixel headline arrives at 17. A 24-pixel
+          subhead arrives at 8.6. A 16-pixel line of contact details arrives at under 6 pixels tall, which is smaller
+          than the timestamp under the post.</p>
+        <p>Nothing is broken. The poster was drawn at a size nobody will ever look at it.</p>
+        <p>The conversion runs the other way while you are setting the type. Whatever you want the phone to show, set it
+          about 2.8 times bigger in the file. A headline you want at 24 pixels on the phone is 67 pixels on your
+          artboard. A line you want at 16 is 45. Once you work in those numbers the poster looks half empty on your
+          monitor and correct on the phone, which is the right way round and the opposite of what most people do.</p>
+
+        <h2>Malayalam is taller, line for line</h2>
+        <p>Latin type sits inside a fairly tight band. Malayalam does not, and it is not a font problem, it is the
+          script.</p>
+        <p>Vowel signs sit above the consonant (ി, ീ, ൊ, ോ) and below it (ു, ൂ, ൃ). The anusvara ം floats on top. The
+          reph, the ്ര that comes from a preceding ര്, is drawn above the letter that follows it, so a word like കർമ്മ
+          carries a mark stacked over a conjunct that is already stacked. And the conjuncts themselves — ക്ക, ന്ത,
+          സ്ത്ര, ക്ഷ — put two or three consonants into the width of one.</p>
+        <p>Add that up and a line of Malayalam needs more vertical room than a Latin line at the same point size. Set it
+          at the leading you use for English and the marks of one line land in the marks of the line above.</p>
+        <p>There is a second difference. Malayalam has no upper and lower case. You cannot shout a word in capitals, and
+          you cannot hang a small all-caps kicker above the headline the way you would in English. Hierarchy has to come
+          from size, weight, colour and space instead, which means three levels of information need three clearly
+          different sizes and not three shades of the same one.</p>
+
+        <h2>Leading fails first</h2>
+        <p>At 17 pixels the headline usually survives. The subhead goes first, because that is where a designer trained
+          on Latin sets 1.15 and moves on.</p>
+        <p>At 1.15, an 8.6-pixel Malayalam line has about ten pixels between baselines, and the above-marks of the
+          second line need most of that on their own. They do not push the line down, because a line box in a browser
+          is a rectangle and glyphs are allowed to paint outside it. They simply overlap. Two overlapping lines at nine
+          pixels do not read as two lines. They read as one grey band.</p>
+        <p>Our working range for Malayalam: 1.6 to 1.8 for anything that runs more than one line, and 1.3 for a display
+          headline with extra air above the first line. If the marks touch, the number is too low, whatever the number
+          is.</p>
+        <p>The wrong fix is to squeeze the leading until the words fit. The right fix is to cut the words.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>The same poster, drawn twice</h2>
+        <p class="lead" style="max-width:62ch">Both panels are the width a phone gives a 4:5 image. The first is set the
+          way posters usually are: a seven-word headline, a subhead, a contact line, leading at 1.15. The second is the
+          same brand and the same offer, decided at phone size first.</p>
+        <div class="poster-pair">
+          <figure>
+            <div class="poster">
+              <svg class="p-circuit" viewBox="0 0 600 400" fill="none" stroke="#E84242" stroke-width="3" aria-hidden="true">
+                <path d="M0 340H180L230 290H420L470 240H600" />
+                <path d="M0 260H110L160 210H340L390 160H600" />
+                <path d="M120 400V330L170 280V200L220 150H600" />
+                <path d="M300 400V350L350 300H600" />
+                <path d="M420 400V310" />
+                <g fill="#E84242">
+                  <circle cx="230" cy="290" r="7" />
+                  <circle cx="470" cy="240" r="7" />
+                  <circle cx="160" cy="210" r="7" />
+                  <circle cx="390" cy="160" r="7" />
+                  <circle cx="220" cy="150" r="7" />
+                  <circle cx="350" cy="300" r="7" />
+                  <circle cx="420" cy="310" r="7" />
+                </g>
+                <rect x="500" y="90" width="70" height="70" rx="8" fill="#E84242" />
+              </svg>
+              <div class="p-top"><span class="p-mark">BYTEZO</span><span class="p-kicker">ബൈറ്റ്സോ ഡിജിറ്റൽ · കൊട്ടക്കൽ, മലപ്പുറം</span></div>
+              <div class="p-mid">
+                <h3 class="p-head">നിങ്ങളുടെ ബിസിനസിന് ഒരു പുതിയ ബ്രാൻഡ് ഐഡന്റിറ്റി വേണോ?</h3>
+                <p class="p-sub">ലോഗോ, ടൈപ്പോഗ്രാഫി, നിറങ്ങൾ, പോസ്റ്റർ, പാക്കേജിംഗ് — എല്ലാം ഒരേ ഭാഷയിൽ.</p>
+              </div>
+              <div class="p-bot">
+                <p class="p-foot">94470 71972 · bytezoofficial@gmail.com</p>
+              </div>
+            </div>
+            <figcaption><b>As drawn.</b> Headline 48 px in the file, subhead 24, leading 1.15. On the phone that is a
+              17 px headline and an 8.6 px subhead with ten pixels between baselines.</figcaption>
+          </figure>
+          <figure>
+            <div class="poster fixed">
+              <svg class="p-circuit" viewBox="0 0 600 400" fill="none" stroke="#E84242" stroke-width="3" aria-hidden="true">
+                <path d="M0 340H180L230 290H420L470 240H600" />
+                <path d="M0 260H110L160 210H340L390 160H600" />
+                <path d="M120 400V330L170 280V200L220 150H600" />
+                <path d="M300 400V350L350 300H600" />
+                <path d="M420 400V310" />
+                <g fill="#E84242">
+                  <circle cx="230" cy="290" r="7" />
+                  <circle cx="470" cy="240" r="7" />
+                  <circle cx="160" cy="210" r="7" />
+                  <circle cx="390" cy="160" r="7" />
+                  <circle cx="220" cy="150" r="7" />
+                  <circle cx="350" cy="300" r="7" />
+                  <circle cx="420" cy="310" r="7" />
+                </g>
+                <rect x="500" y="90" width="70" height="70" rx="8" fill="#E84242" />
+              </svg>
+              <div class="p-top"><span class="p-mark">BYTEZO</span><span class="p-kicker">ബൈറ്റ്സോ ഡിജിറ്റൽ</span></div>
+              <div class="p-mid">
+                <h3 class="p-head">ബ്രാൻഡ് ഒരേ ഭാഷയിൽ</h3>
+                <p class="p-sub">ലോഗോ മുതൽ പോസ്റ്റർ വരെ.</p>
+              </div>
+              <div class="p-bot">
+                <p class="p-foot">94470 71972</p>
+              </div>
+            </div>
+            <figcaption><b>Redrawn.</b> Three words instead of seven, leading at 1.6. The headline is 35 px on the
+              phone, which is about 98 px in the file. Same colours, same mark, same offer.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>Our own fonts would fail this test</h2>
+        <p>Worth being honest about our own house. The heading face on this site is Barlow Condensed and the body face
+          is Barlow. Neither one contains a single Malayalam glyph: Google Fonts serves both in three subsets, latin,
+          latin-ext and vietnamese, and nothing in the Malayalam block.</p>
+        <p>That is not an error. The site is written in English. But it means the moment we set a Malayalam poster
+          inside this identity, a second typeface enters the system, and it has to be chosen and written down like any
+          other brand decision: which face sets Malayalam, which face sets the Latin wordmark and the phone number, how
+          large each runs next to the other, and what happens when the Malayalam face is not there.</p>
+        <p>That last one is the failure nobody catches in the studio. Open the file on a phone that does not have the
+          font, or load the page with the webfont blocked, and the device substitutes whatever it has. The substitute
+          has different widths and different heights, so the line you balanced breaks somewhere else, the headline
+          grows a third line, and the poster that ships is not the poster that was approved. Test it with the font
+          switched off before you export.</p>
+        <p>Our own rule, written on the <a href="/services/branding-and-design/">branding page</a>: type choices come
+          with a free fallback, because the licensed font will not be installed on the printer's machine. The same rule
+          applies to the phone in your customer's hand.</p>
+
+        <h2>What the phone adds on top</h2>
+        <p>Two things sit over your artwork and neither of them is in your file.</p>
+        <p>In a story or a reel the app draws the profile row at the top and the reply box at the bottom, over the
+          image. A headline that starts sixty pixels from the top in the file starts underneath the username in the
+          app. Keep the words in the middle band and let the edges carry the colour.</p>
+        <p>And before anyone sees the poster full size, they see it in a grid, at thumbnail size, next to nine others.
+          The thumbnail is where the decision to stop is made. If the only thing legible at thumbnail size is the
+          background, the poster was not designed for the place it lives.</p>
+
+        <h2>Draw it at phone size first</h2>
+        <p>The method is unglamorous and it works.</p>
+        <ol>
+          <li><b>Set the artboard to 390 × 487.</b> That is a 4:5 poster at the width a phone will give it.</li>
+          <li><b>Design it there.</b> Put the headline in, then take words out until it fits at a size a thumb can
+            read.</li>
+          <li><b>Scale the whole thing up by 2.8</b> to 1080 × 1350 for export. Nothing moves; everything gets
+            sharper.</li>
+          <li><b>Look at the export at 36%</b> on your own screen, once, before it goes anywhere.</li>
+        </ol>
+        <p>If you cannot start over, run it backwards: open the finished poster at 36% and fix only what fails at that
+          size. In practice that is the subhead, the contact line, and one long word in the headline.</p>
+        <p>One idea carried across sizes is the whole job. A poster, a story, a shop board and a standee are four crops
+          of one decision, not four unrelated pieces of artwork.</p>
+
+        <h2>The check before it leaves the studio</h2>
+        <ul>
+          <li>Look at it 390 pixels wide first and 1080 second. Never the other way round.</li>
+          <li>Headline: four to six words. If you want 24 pixels on the phone, set 67 in the file.</li>
+          <li>Leading: 1.6 to 1.8 for anything over one line, 1.3 for a display headline with air above it.</li>
+          <li>Read every conjunct: ക്ക, ന്ത, സ്ത്ര, ക്ഷ. If one is a blob, the size is too small or the font is
+            wrong.</li>
+          <li>Check the reph and the above-marks against the line above. If they touch, add leading.</li>
+          <li>Load the Malayalam face with a fallback you chose, then load the page with that font blocked and watch
+            what the substitute does to your line breaks.</li>
+          <li>Keep the words out of the top and bottom bands where the app draws its own interface.</li>
+          <li>Look at the thumbnail. If nothing reads there, cut until something does.</li>
+          <li>Before print: a thin stroke that holds on a screen disappears in ink. Thicken the stroke rather than
+            shrinking the type.</li>
+        </ul>
+
+        <h2>Why we set it this way</h2>
+        <p>A poster is not a design that happens to be seen on a phone. On most days the phone is the first place it is
+          read and the last place it is checked.</p>
+        <p>The line on our branding page is that the work has to survive a billboard, a bag and a phone screen. The
+          phone screen is the hard one, because it is the smallest, the most compressed, and the one nobody proofs.
+          Malayalam makes it harder again: the script asks for room that Latin does not, and the face that carries it
+          is usually not the face the brand was drawn in.</p>
+        <p>None of this needs a new design. It needs the poster to be decided at the size it will be read. If you are
+          still deciding where the poster should live in the first place, <a
+            href="/blog/do-you-need-a-website-if-you-have-instagram/">the first article</a> covers that, and the <a
+            href="/services/branding-and-design/">branding and design page</a> shows what the system around the mark
+          looks like.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Questions we get asked</h2>
+        <div class="faq">
+          <details>
+            <summary>Does this only apply to Malayalam?</summary>
+            <p>No. Tamil, Kannada, Hindi and every script with marks above and below the baseline lose more than Latin
+              when they are scaled down. Malayalam is worse because the conjuncts stack vertically as well.</p>
+          </details>
+          <details>
+            <summary>Can I just make everything bigger?</summary>
+            <p>Up to a point. Making the type bigger without cutting words runs the poster out of space at the bottom,
+              and the contact line is the first thing pushed off. Cut first, then size.</p>
+          </details>
+          <details>
+            <summary>What line height should I use?</summary>
+            <p>1.6 to 1.8 for body text and 1.3 for a display headline, in Malayalam. That is our working range, not a
+              law. If the marks touch the line above, raise it.</p>
+          </details>
+          <details>
+            <summary>Which font should I use?</summary>
+            <p>One that has the conjuncts and the marks, and that you are allowed to use commercially. There are free
+              options and several of them are good. The point is to check the glyph coverage before you design in it,
+              not to buy something.</p>
+          </details>
+          <details>
+            <summary>Is 1080 × 1350 still the right export size?</summary>
+            <p>Yes, as a file. No, as a viewing size. Keep the export, design for 390.</p>
+          </details>
+          <details>
+            <summary>Can you fix a poster we already have?</summary>
+            <p>Usually. Most broken Malayalam posters are fixed by cutting words and raising the leading, not by
+              redrawing them. Send it over and we will tell you which one it needs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="black contact">
+      <div class="wrap">
+        <h2>Send us the poster.</h2>
+        <p class="lead">Send the file and the caption you were going to post with it. We will tell you what it looks
+          like at 390 pixels before it goes anywhere, even if the answer is that it is fine.</p>
+        <div class="btns"><a class="btn redb" href="https://wa.me/919447071972">Chat on WhatsApp</a><a class="btn"
+            href="mailto:bytezoofficial@gmail.com">Email us</a><a class="btn" href="tel:+919447071972">Call us</a></div>
+        <div class="related"><a href="/blog/">All articles</a><a href="/services/branding-and-design/">Branding and
+            design</a><a href="/blog/do-you-need-a-website-if-you-have-instagram/">Instagram or a website</a><a
+            href="/kerala/">Kerala</a></div>
+      </div>
+    </section>
+
+    <div class="bin" aria-hidden="true">
+      <div class="bin-track">
+        <span>01000010 01111001 01110100 01100101 01111010 01101111 &bull; BYTEZO DIGITAL &bull; 01000010 01111001 01110100 01100101 01111010 01101111 &bull; BUILD CONNECT GROW &bull;&nbsp;</span>
+        <span>01000010 01111001 01110100 01100101 01111010 01101111 &bull; BYTEZO DIGITAL &bull; 01000010 01111001 01110100 01100101 01111010 01101111 &bull; BUILD CONNECT GROW &bull;&nbsp;</span>
+      </div>
+    </div>
+  </main>
+</main>
+
+  <footer>
+    <div class="wrap">
+      <img
+        src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjI0OC4zMiAyMTYuNzkgMzQ1LjEzIDE2MC45OCI+PHBhdGggZmlsbD0iI2ZmZiIgZmlsbC1ydWxlPSJub256ZXJvIiBkPSJNIDI4NS42MDE1NjIgMjkxLjE2Nzk2OSBDIDI4NC40NTcwMzEgMjg5LjE5NTMxMiAyODIuNzgxMjUgMjg3Ljk4MDQ2OSAyODAuNTY2NDA2IDI4Ny41MzEyNSBDIDI3OC4zNTE1NjIgMjg3LjA4MjAzMSAyNzQuNjc1NzgxIDI4Ni44NTE1NjIgMjY5LjUzNTE1NiAyODYuODUxNTYyIEwgMjY4LjI1IDI4Ni44NTE1NjIgTCAyNjguMjUgMzY0LjQ4NDM3NSBDIDI3NC4xMDU0NjkgMzY0LjQ4NDM3NSAyNzguMzIwMzEyIDM2NC4yNjE3MTkgMjgwLjg5MDYyNSAzNjMuODA4NTk0IEMgMjgzLjQ1NzAzMSAzNjMuMzU5Mzc1IDI4NS4xNzE4NzUgMzYyLjQyNTc4MSAyODYuMDI3MzQ0IDM2MS4wMTU2MjUgQyAyODYuODg2NzE5IDM1OS42MDkzNzUgMjg3LjMxNjQwNiAzNTcuMjY5NTMxIDI4Ny4zMTY0MDYgMzUzLjk5NjA5NCBMIDI4Ny4zMTY0MDYgMzAxLjA2MjUgQyAyODcuMzE2NDA2IDI5Ni40Mzc1IDI4Ni43NDIxODggMjkzLjE0MDYyNSAyODUuNjAxNTYyIDI5MS4xNjc5NjkgTSAyODcuMzE2NDA2IDI0MC42Nzk2ODggQyAyODcuMzE2NDA2IDIzNy40MTQwNjIgMjg2Ljg4NjcxOSAyMzUuMDcwMzEyIDI4Ni4wMjczNDQgMjMzLjY2MDE1NiBDIDI4NS4xNzE4NzUgMjMyLjI1MzkwNiAyODMuNDU3MDMxIDIzMS4zMjQyMTkgMjgwLjg5MDYyNSAyMzAuODcxMDk0IEMgMjc4LjMyMDMxMiAyMzAuNDIxODc1IDI3NC4xMDU0NjkgMjMwLjE5NTMxMiAyNjguMjUgMjMwLjE5NTMxMiBMIDI2OC4yNSAyNzMuNjYwMTU2IEwgMjc2LjM5MDYyNSAyNzMuNjYwMTU2IEMgMjgxLjI0MjE4OCAyNzMuNjYwMTU2IDI4NC4yODEyNSAyNzIuNzAzMTI1IDI4NS40OTYwOTQgMjcwLjc4NTE1NiBDIDI4Ni43MDcwMzEgMjY4Ljg2NzE4OCAyODcuMzE2NDA2IDI2Ni4yNzczNDQgMjg3LjMxNjQwNiAyNjMuMDAzOTA2IFogTSAyNzQuODkwNjI1IDIxNy4wMDM5MDYgQyAyODYuNDU3MDMxIDIxNy4wMDM5MDYgMjk0Ljc3NzM0NCAyMTguNTgyMDMxIDI5OS44NDc2NTYgMjIxLjczODI4MSBDIDMwNC45MTc5NjkgMjI0Ljg5NDUzMSAzMDcuNDUzMTI1IDIyOS45Njg3NSAzMDcuNDUzMTI1IDIzNi45NjA5MzggTCAzMDcuNDUzMTI1IDI2Mi44MzU5MzggQyAzMDcuNDUzMTI1IDI3MC4yNzczNDQgMzA0LjMxMjUgMjc1LjY5MTQwNiAyOTguMDI3MzQ0IDI3OS4wNzQyMTkgQyAzMDQuMzEyNSAyODIuOTEwMTU2IDMwNy40NTMxMjUgMjg4Ljc2OTUzMSAzMDcuNDUzMTI1IDI5Ni42NjQwNjIgTCAzMDcuNDUzMTI1IDM1Ny43MTg3NSBDIDMwNy40NTMxMjUgMzY0LjcxMDkzOCAzMDQuOTE3OTY5IDM2OS43ODUxNTYgMjk5Ljg0NzY1NiAzNzIuOTQxNDA2IEMgMjk0Ljc3NzM0NCAzNzYuMDk3NjU2IDI4Ni40NTcwMzEgMzc3LjY3NTc4MSAyNzQuODkwNjI1IDM3Ny42NzU3ODEgTCAyNDguMzI0MjE5IDM3Ny42NzU3ODEgTCAyNDguMzI0MjE5IDIxNy4wMDM5MDYgWiBNIDI3NC44OTA2MjUgMjE3LjAwMzkwNiAgTSAzNTEuNTMxMjUgMjE3LjAwMzkwNiBMIDM3MS42NzE4NzUgMjE3LjAwMzkwNiBMIDM3MS42NzE4NzUgMzUzLjY4NzUgQyAzNzEuNjcxODc1IDM2Mi4yNDYwOTQgMzY4LjcwNzAzMSAzNjguMzg2NzE5IDM2Mi43ODEyNSAzNzIuMTAxNTYyIEMgMzU2Ljg1MTU2MiAzNzUuODE2NDA2IDM0OS42MDU0NjkgMzc3LjY3NTc4MSAzNDEuMDM1MTU2IDM3Ny42NzU3ODEgQyAzMzIuMTc5Njg4IDM3Ny42NzU3ODEgMzIzLjI1MzkwNiAzNzUuMTk5MjE5IDMxNC4yNTc4MTIgMzcwLjI0MjE4OCBMIDMyMS45Njg3NSAzNTguMjQ2MDk0IEMgMzI1LjI1MzkwNiAzNjAuMTYwMTU2IDMyOC4xNDQ1MzEgMzYxLjUxMTcxOSAzMzAuNjQ4NDM4IDM2Mi4zMDA3ODEgQyAzMzMuMTQwNjI1IDM2My4wODk4NDQgMzM1LjY3OTY4OCAzNjMuNDg0Mzc1IDMzOC4yNSAzNjMuNDg0Mzc1IEMgMzQzLjM5NDUzMSAzNjMuNDg0Mzc1IDM0Ni44OTA2MjUgMzYyLjUyNzM0NCAzNDguNzQ2MDk0IDM2MC42MTMyODEgQyAzNTAuNjAxNTYyIDM1OC42OTUzMTIgMzUxLjUzMTI1IDM1NS45Mzc1IDM1MS41MzEyNSAzNTIuMzM1OTM4IEwgMzUxLjUzMTI1IDM0MS4wMTU2MjUgTCAzNDYuNjA1NDY5IDM0Mi4wMjczNDQgQyAzNDEuMTc1NzgxIDM0My4xNTYyNSAzMzYuOTY0ODQ0IDM0My43MTg3NSAzMzMuOTY0ODQ0IDM0My43MTg3NSBDIDMyNi41MzkwNjIgMzQzLjcxODc1IDMyMS4xMDkzNzUgMzQyLjE0MDYyNSAzMTcuNjgzNTk0IDMzOC45ODgyODEgQyAzMTQuMjU3ODEyIDMzNS44MzU5MzggMzEyLjU0Mjk2OSAzMzAuNTk3NjU2IDMxMi41NDI5NjkgMzIzLjI3MzQzOCBMIDMxMi41NDI5NjkgMjE3LjAwMzkwNiBMIDMzMi40NjQ4NDQgMjE3LjAwMzkwNiBMIDMzMi40NjQ4NDQgMzIwLjQwMjM0NCBDIDMzMi40NjQ4NDQgMzIzLjQ0NTMxMiAzMzMuMDcwMzEyIDMyNS42OTkyMTkgMzM0LjI4NTE1NiAzMjcuMTYwMTU2IEMgMzM1LjUgMzI4LjYyNSAzMzcuNjA5Mzc1IDMyOS4zNTkzNzUgMzQwLjYwOTM3NSAzMjkuMzU5Mzc1IEMgMzQyLjg5MDYyNSAzMjkuMzU5Mzc1IDM0NS4xMDU0NjkgMzI5LjA3ODEyNSAzNDcuMjQ2MDk0IDMyOC41MTE3MTkgQyAzNDkuMzkwNjI1IDMyNy45NDkyMTkgMzUwLjgxNjQwNiAzMjcuNTU4NTk0IDM1MS41MzEyNSAzMjcuMzI4MTI1IFogTSAzNTEuNTMxMjUgMjE3LjAwMzkwNiAgTSA0MTMuMTc5Njg4IDM2My4xMzY3MTkgTCA0MTMuMTc5Njg4IDM3Ny42NzU3ODEgTCA0MDIuNDY4NzUgMzc3LjY3NTc4MSBDIDM5Mi42MTMyODEgMzc3LjY3NTc4MSAzODUuODY3MTg4IDM3NS41IDM4Mi4yMjI2NTYgMzcxLjE0NDUzMSBDIDM3OC41ODIwMzEgMzY2Ljc4OTA2MiAzNzYuNzYxNzE5IDM2MC4xMzI4MTIgMzc2Ljc2MTcxOSAzNTEuMTcxODc1IEwgMzc2Ljc2MTcxOSAyMTcuMDAzOTA2IEwgMzk2LjY4MzU5NCAyMTcuMDAzOTA2IEwgMzk2LjY4MzU5NCAyMzkuNjQwNjI1IEwgNDEwLjYwOTM3NSAyMzkuNjQwNjI1IEwgNDEwLjYwOTM3NSAyNTMuOTk2MDk0IEwgMzk2LjY4MzU5NCAyNTMuOTk2MDk0IEwgMzk2LjY4MzU5NCAzNTAuNDM3NSBDIDM5Ni42ODM1OTQgMzUxLjE3MTg3NSAzOTYuNjQ0NTMxIDM1Mi45NTMxMjUgMzk2LjU3ODEyNSAzNTUuNzczNDM4IEMgMzk2LjUgMzU4LjU5NzY1NiAzOTcuMjg5MDYyIDM2MC41MzEyNSAzOTguOTMzNTk0IDM2MS41NzAzMTIgQyA0MDAuNTc0MjE5IDM2Mi42MTMyODEgNDAzLjI1MzkwNiAzNjMuMTM2NzE5IDQwNi45Njg3NSAzNjMuMTM2NzE5IFogTSA0MTMuMTc5Njg4IDM2My4xMzY3MTkgIE0gNDU0Ljg5ODQzOCAyNzguNzM0Mzc1IEwgNDU0Ljg5ODQzOCAyNDQuOTEwMTU2IEMgNDU0Ljg5ODQzOCAyMzcuNDQxNDA2IDQ1MS44OTg0MzggMjMzLjcwMzEyNSA0NDUuOTAyMzQ0IDIzMy43MDMxMjUgTCA0NDUuMjYxNzE5IDIzMy43MDMxMjUgQyA0NDEuODMyMDMxIDIzMy43MDMxMjUgNDM5LjQwMjM0NCAyMzQuOTAyMzQ0IDQzNy45NzY1NjIgMjM3LjI5Njg3NSBDIDQzNi41NDY4NzUgMjM5LjY5NTMxMiA0MzUuODMyMDMxIDI0My40Mjk2ODggNDM1LjgzMjAzMSAyNDguNTAzOTA2IEwgNDM1LjgzMjAzMSAyNzguNzM0Mzc1IFogTSA0NjcuMjE4NzUgMjI0LjE5MTQwNiBDIDQ3Mi40Mjk2ODggMjI4Ljg0Mzc1IDQ3NS4wMzkwNjIgMjM2LjQ1MzEyNSA0NzUuMDM5MDYyIDI0Ny4wMjM0MzggTCA0NzUuMDM5MDYyIDI5NS4yMjY1NjIgTCA0MzUuODMyMDMxIDI5NS4yMjY1NjIgTCA0MzUuODMyMDMxIDM0Ni4zODY3MTkgQyA0MzUuODMyMDMxIDM1MS4zMjAzMTIgNDM2LjU0Njg3NSAzNTQuOTg0Mzc1IDQzNy45NzY1NjIgMzU3LjM4MjgxMiBDIDQzOS40MDIzNDQgMzU5Ljc4MTI1IDQ0MS44MzIwMzEgMzYwLjk3NjU2MiA0NDUuMjYxNzE5IDM2MC45NzY1NjIgTCA0NDUuOTAyMzQ0IDM2MC45NzY1NjIgQyA0NDkuMDQyOTY5IDM2MC45NzY1NjIgNDUxLjMyODEyNSAzNjAuMDkzNzUgNDUyLjc1NzgxMiAzNTguMzMyMDMxIEMgNDU0LjE4MzU5NCAzNTYuNTcwMzEyIDQ1NC44OTg0MzggMzUzLjc4NTE1NiA0NTQuODk4NDM4IDM0OS45ODA0NjkgTCA0NTQuODk4NDM4IDMwOC4zMzU5MzggTCA0NzUuMDM5MDYyIDMwOC4zMzU5MzggTCA0NzUuMDM5MDYyIDM0Ny44NjcxODggQyA0NzUuMDM5MDYyIDM1OC4zMDA3ODEgNDcyLjQ2ODc1IDM2NS44MzU5MzggNDY3LjMyODEyNSAzNzAuNDg4MjgxIEMgNDYyLjE4MzU5NCAzNzUuMTQwNjI1IDQ1NS40Njg3NSAzNzcuNTM1MTU2IDQ0Ny4xODc1IDM3Ny42NzU3ODEgTCA0NDQuNDAyMzQ0IDM3Ny42NzU3ODEgQyA0MzUuODMyMDMxIDM3Ny42NzU3ODEgNDI4Ljk0MTQwNiAzNzQuODk0NTMxIDQyMy43MzA0NjkgMzY5LjMyNDIxOSBDIDQxOC41MTU2MjUgMzYzLjc1NzgxMiA0MTUuOTEwMTU2IDM1Ni4zOTg0MzggNDE1LjkxMDE1NiAzNDcuMjM0Mzc1IEwgNDE1LjkxMDE1NiAyNDcuNjU2MjUgQyA0MTUuOTEwMTU2IDIzOC40OTYwOTQgNDE4LjUxNTYyNSAyMzEuMDk3NjU2IDQyMy43MzA0NjkgMjI1LjQ2MDkzOCBDIDQyOC45NDE0MDYgMjE5LjgyNDIxOSA0MzUuODMyMDMxIDIxNy4wMDM5MDYgNDQ0LjQwMjM0NCAyMTcuMDAzOTA2IEwgNDQ3LjE4NzUgMjE3LjAwMzkwNiBDIDQ1NS4zMjgxMjUgMjE3LjE0NDUzMSA0NjIuMDAzOTA2IDIxOS41MzkwNjIgNDY3LjIxODc1IDIyNC4xOTE0MDYgIE0gNTMxLjA2MjUgMjE3LjAwMzkwNiBMIDQ5OC43MTA5MzggMzYwLjk2ODc1IEwgNTMxLjI3MzQzOCAzNjAuOTY4NzUgTCA1MzEuMjczNDM4IDM3Ny42NzU3ODEgTCA0NzguNTc0MjE5IDM3Ny42NzU3ODEgTCA0NzguNTc0MjE5IDM2MC45Njg3NSBMIDUwNy4wNjY0MDYgMjMzLjcxMDkzOCBMIDQ3OC4zNTkzNzUgMjMzLjcxMDkzOCBMIDQ3OC4zNTkzNzUgMjE3LjAwMzkwNiBaIE0gNTMxLjA2MjUgMjE3LjAwMzkwNiAgTSA1NzMuNTMxMjUgMzQ1LjYzNjcxOSBMIDU5My40NTMxMjUgMzQ1LjYzNjcxOSBMIDU5My40NTMxMjUgMjQ4LjkxNzk2OSBMIDU3My41MzEyNSAyNDguOTE3OTY5IFogTSA1NzMuNTMxMjUgMzQ1LjYzNjcxOSAgTSA1NzMuNDQ5MjE5IDM0OC45NzI2NTYgTCA1OTMuNDE0MDYyIDM0OC45NzI2NTYgQyA1OTMuMDc0MjE5IDM1Ny4yNjk1MzEgNTkwLjQ4MDQ2OSAzNjQuMDQ2ODc1IDU4NS42MzY3MTkgMzY5LjI4OTA2MiBDIDU4MC40MjE4NzUgMzc0LjkzNzUgNTczLjUzMTI1IDM3Ny43NjU2MjUgNTY0Ljk2NDg0NCAzNzcuNzY1NjI1IEwgNTYxLjUzNTE1NiAzNzcuNzY1NjI1IEMgNTUyLjk2NDg0NCAzNzcuNzY1NjI1IDU0Ni4wNzQyMTkgMzc0LjkzNzUgNTQwLjg1OTM3NSAzNjkuMjg5MDYyIEMgNTM1LjY0NDUzMSAzNjMuNjQ0NTMxIDUzMy4wNDI5NjkgMzU2LjIyNjU2MiA1MzMuMDQyOTY5IDM0Ny4wNTA3ODEgTCA1MzMuMDQyOTY5IDI0Ny40OTYwOTQgQyA1MzMuMDQyOTY5IDIzOC4zMjAzMTIgNTM1LjY0NDUzMSAyMzAuOTA2MjUgNTQwLjg1OTM3NSAyMjUuMjU3ODEyIEMgNTQ2LjA3NDIxOSAyMTkuNjEzMjgxIDU1Mi45NjQ4NDQgMjE2Ljc4NTE1NiA1NjEuNTM1MTU2IDIxNi43ODUxNTYgTCA1NjQuOTY0ODQ0IDIxNi43ODUxNTYgQyA1NzMuNTMxMjUgMjE2Ljc4NTE1NiA1ODAuNDIxODc1IDIxOS42MTMyODEgNTg1LjYzNjcxOSAyMjUuMjU3ODEyIEMgNTkwLjQ4MDQ2OSAyMzAuNTA3ODEyIDU5My4wNzQyMTkgMjM3LjI4NTE1NiA1OTMuNDE0MDYyIDI0NS41ODIwMzEgTCA1NzMuNDU3MDMxIDI0NS41ODIwMzEgQyA1NzMuMjMwNDY5IDI0MS44Nzg5MDYgNTcyLjU0Mjk2OSAyMzkuMDU4NTk0IDU3MS4zODY3MTkgMjM3LjExNzE4OCBDIDU2OS45NjA5MzggMjM0LjcyMjY1NiA1NjcuNTMxMjUgMjMzLjUxNTYyNSA1NjQuMTA1NDY5IDIzMy41MTU2MjUgTCA1NjIuMzkwNjI1IDIzMy41MTU2MjUgQyA1NTguOTYwOTM4IDIzMy41MTU2MjUgNTU2LjUzNTE1NiAyMzQuNzIyNjU2IDU1NS4xMDU0NjkgMjM3LjExNzE4OCBDIDU1My45NTMxMjUgMjM5LjA1ODU5NCA1NTMuMjY1NjI1IDI0MS44Nzg5MDYgNTUzLjAzOTA2MiAyNDUuNTgyMDMxIEMgNTUyLjk5MjE4OCAyNDYuNDU3MDMxIDU1Mi45NjQ4NDQgMjQ3LjM3NSA1NTIuOTY0ODQ0IDI0OC4zNDM3NSBMIDU1Mi45NjQ4NDQgMzQ2LjIwMzEyNSBDIDU1Mi45NjQ4NDQgMzQ3LjE3NTc4MSA1NTIuOTkyMTg4IDM0OC4wOTc2NTYgNTUzLjA0Njg3NSAzNDguOTcyNjU2IEMgNTUzLjI2NTYyNSAzNTIuNjY3OTY5IDU1My45NTMxMjUgMzU1LjQ4ODI4MSA1NTUuMTA1NDY5IDM1Ny40Mjk2ODggQyA1NTYuNTM1MTU2IDM1OS44MjgxMjUgNTU4Ljk2MDkzOCAzNjEuMDMxMjUgNTYyLjM5MDYyNSAzNjEuMDMxMjUgTCA1NjQuMTA1NDY5IDM2MS4wMzEyNSBDIDU2Ny41MzEyNSAzNjEuMDMxMjUgNTY5Ljk2MDkzOCAzNTkuODI4MTI1IDU3MS4zODY3MTkgMzU3LjQyOTY4OCBDIDU3Mi41NDI5NjkgMzU1LjQ4ODI4MSA1NzMuMjMwNDY5IDM1Mi42Njc5NjkgNTczLjQ0OTIxOSAzNDguOTcyNjU2ICIvPjwvc3ZnPg=="
+        alt="Bytezo">
+      <p>One partner for every digital need. Your idea is the beginning. Let’s turn it into impact.</p>
+      <nav class="related" aria-label="Footer"><a href="/blog/">Blog</a></nav>
+    </div>
+  </footer>
+
+  <div class="dock">
+    <a class="dock-wa" href="https://wa.me/919447071972"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Zm0 1.8a7.2 7.2 0 1 1-3.7 13.4l-.5-.3-2.3.6.6-2.2-.3-.5A7.2 7.2 0 0 1 12 4.8Zm-2.9 3.4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 1.9s.7 2 .8 2.1c.1.2 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.2-.5 1.4-1 .2-.5.2-.9.1-1l-.6-.3-1.2-.6c-.2-.1-.3 0-.5.2l-.6.8c-.1.1-.3.2-.5.1a6 6 0 0 1-1.7-1c-.5-.5-.9-1.1-1-1.3-.1-.2 0-.3.1-.4l.4-.5.2-.4v-.4l-.5-1.3c-.2-.4-.3-.4-.5-.4h-.4Z"/></svg>Chat on WhatsApp</a>
+    <a class="dock-cta" href="/#contact">Contact</a>
+  </div>
+  <script src="/assets/site.js" defer></script>
+</body>
+
+</html>
