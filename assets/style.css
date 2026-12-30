@@ -1430,3 +1430,25 @@ body { overflow-x: clip; }
   .explain > div { grid-template-columns: 1fr 1fr; }
   .explain span { grid-column: 1 / -1; }
 }
+
+/* ---------- blog: packaging, before the die is cut ---------- */
+/* The panel and the blank. Both are drawings of a decision, not decoration:
+   the panel is divided by what has to be on it, the blank by what gets cut away. */
+.packpair {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 390px));
+  gap: clamp(18px, 2.4vw, 30px); margin-top: clamp(26px, 3vw, 40px); max-width: 830px;
+  justify-content: start;
+}
+.packpair figure { margin: 0; }
+.packpair svg { display: block; width: 100%; max-width: 390px; height: auto; }
+.packpair figcaption { margin-top: 14px; font-size: .9rem; line-height: 1.6; color: var(--dim-2); }
+.packpair figcaption b { color: #fff; font-weight: 600; }
+/* what each kind of change costs: a row per change, the change on the left */
+.rebuy { margin: clamp(24px, 3vw, 36px) 0 0; max-width: 720px; border-top: 1px solid var(--line); }
+.rebuy > div { display: flex; gap: clamp(14px, 2vw, 22px); padding: 16px 0; border-bottom: 1px solid var(--line); }
+.rebuy b { flex: 0 0 42%; font: 600 .95rem/1.45 var(--body); color: #fff; }
+.rebuy span { flex: 1 1 auto; font-size: .88rem; line-height: 1.55; color: var(--dim-2); }
+@media (max-width: 640px) {
+  .rebuy > div { display: block; }
+  .rebuy b { display: block; margin-bottom: 6px; }
+}
