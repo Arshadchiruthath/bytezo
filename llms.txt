@@ -25,6 +25,11 @@
 - [Personal branding](https://bytezo.vercel.app/services/personal-branding/): positioning and profiles for founders, doctors, lawyers and creators
 - [Influencer marketing](https://bytezo.vercel.app/services/influencer-marketing/): creator selection, briefs, delivery and reporting
 - [Web and app development](https://bytezo.vercel.app/services/web-and-app-development/): business websites, e-commerce, web apps, mobile apps
+- [Locations](https://bytezo.vercel.app/locations/): the towns Bytezo works in most, and what changes from one to the next
+- [Digital marketing in Malappuram](https://bytezo.vercel.app/digital-marketing-agency-in-malappuram/): local search, branding, ads and websites for businesses in Malappuram
+- [Digital marketing in Tirur](https://bytezo.vercel.app/digital-marketing-agency-in-tirur/): a small catchment, where the map listing and one page do the work
+- [Digital marketing in Manjeri](https://bytezo.vercel.app/digital-marketing-agency-in-manjeri/): a commercial stop for the villages around it
+- [Digital marketing in Kozhikode](https://bytezo.vercel.app/digital-marketing-agency-in-kozhikode/): the most competitive market, where the website does the selling
 - [Kerala](https://bytezo.vercel.app/kerala/): working with businesses in Kerala
 - [Middle East](https://bytezo.vercel.app/middle-east/): working with businesses in the Gulf
 - [Blog](https://bytezo.vercel.app/blog/): articles on branding, design, marketing and websites for small businesses
