@@ -135,7 +135,7 @@
     <section>
       <div class="wrap prose">
         <h2>One: resize the first photograph</h2>
-        <p>A photograph chosen for a full-width laptop can be much larger than a phone needs. If that image is the main thing on the first screen, its size can hold up the part of the page a visitor came to see.</p>
+        <p><a href="/blog/when-a-phone-photo-is-enough-for-your-brand/">A photograph chosen for a full-width laptop</a> can be much larger than a phone needs. If that image is the main thing on the first screen, its size can hold up the part of the page a visitor came to see.</p>
         <p>Keep a version suited to the space where the image appears, and use responsive <code>srcset</code> and <code>sizes</code> so the browser can choose between phone and desktop sizes. Use a well-compressed format for photographs, while keeping product details clear. Let images further down the page wait until a visitor scrolls to them. Do not defer the image that has to appear first.</p>
         <p>Fix the oversized banner first. The page should still look like the business, but it should not send a phone a photograph far larger than the space it can show.</p>
       </div>
@@ -144,7 +144,7 @@
     <section>
       <div class="wrap prose">
         <h2>Two: keep the typeface, trim what you load</h2>
-        <p>Fonts are part of a brand, but every family and weight is another resource the page may need to fetch. If the text waits for a web font, the first useful words can appear late. Use <code>font-display: swap</code> to show fallback text while the custom font loads, then choose a fallback that keeps the layout steady.</p>
+        <p><a href="/blog/what-a-brand-system-actually-contains/">Fonts are part of a brand</a>, but every family and weight is another resource the page may need to fetch. If the text waits for a web font, the first useful words can appear late. Use <code>font-display: swap</code> to show fallback text while the custom font loads, then choose a fallback that keeps the layout steady.</p>
         <p>BYTEZO's article pages request Barlow at weights 400, 500 and 600, and Barlow Condensed at 600 and 700 from Google Fonts. That is a fact about our page template, not proof that the fonts are making it slow. If checks flag them, trim unused weights before giving up the typeface.</p>
       </div>
     </section>
@@ -162,7 +162,7 @@
         <h2>Four: check hosting only when the response is late</h2>
         <p>Time to First Byte, or TTFB, measures how long it takes for the browser to receive the first byte of a response. A slow response adds time before the page can render. Redirects, server work, cache settings and the distance between a visitor and the server can all matter.</p>
         <p>If the page's response is late before its images and scripts even start, check those parts before moving hosts. A browser or shared cache can avoid fetching a reusable file again. A content delivery network can serve cached files nearer to visitors. They can help with repeat visits or distance. Neither makes a first-visit photograph smaller.</p>
-        <p>A new hosting plan is worth considering when tests show that the server response is the bottleneck after redirects and caching have been checked. If images or scripts are the delay, pay to fix those first. Ask anyone proposing a migration to show which measurement points to the current host.</p>
+        <p><a href="/services/web-and-app-development/">A new hosting plan</a> is worth considering when tests show that the server response is the bottleneck after redirects and caching have been checked. If images or scripts are the delay, pay to fix those first. Ask anyone proposing a migration to show which measurement points to the current host.</p>
       </div>
     </section>
 
