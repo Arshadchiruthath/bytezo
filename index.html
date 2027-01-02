@@ -35,17 +35,221 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "BYTEZO",
-    "alternateName": "Bytezo Media",
-    "url": "https://bytezo.vercel.app/",
-    "logo": "https://bytezo.vercel.app/icon-512.png",
-    "image": "https://bytezo.vercel.app/og-image.png",
-    "description": "Creative marketing agency: brand identity, web design and development, content and paid campaigns.",
-    "knowsAbout": [
-      "Brand identity", "Logo design", "Web design", "Web development",
-      "Social media marketing", "Performance marketing", "Content creation",
-      "SEO", "Video production", "Packaging design"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bytezo.vercel.app/#organization",
+        "name": "Bytezo",
+        "alternateName": "Bytezo Media",
+        "url": "https://bytezo.vercel.app/",
+        "logo": "https://bytezo.vercel.app/icon-512.png",
+        "image": "https://bytezo.vercel.app/og-image.png",
+        "description": "Bytezo is a creative marketing agency in Kottakkal, Malappuram, running branding, ads, video and websites for businesses across Kerala and the Gulf.",
+        "telephone": "+91 94470 71972",
+        "email": "bytezoofficial@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, Bismilla Tower, Tirur-Malappuram-Manjeri Rd, Changuvetty",
+          "addressLocality": "Kottakkal",
+          "addressRegion": "Kerala",
+          "postalCode": "676503",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Kerala"
+          },
+          {
+            "@type": "Place",
+            "name": "the Gulf"
+          }
+        ],
+        "foundingDate": "2026-09-15",
+        "knowsAbout": [
+          "Brand identity",
+          "Logo design",
+          "Web design",
+          "Web development",
+          "Social media marketing",
+          "Performance marketing",
+          "Content creation",
+          "SEO",
+          "Video production",
+          "Packaging design"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Bytezo services",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Branding and design",
+                "description": "Logo design, brand identity, guidelines, packaging and campaign artwork, built as a system your printer and your own team can follow.",
+                "url": "https://bytezo.vercel.app/services/branding-and-design/",
+                "provider": {
+                  "@id": "https://bytezo.vercel.app/#organization"
+                },
+                "areaServed": [
+                  {
+                    "@type": "AdministrativeArea",
+                    "name": "Kerala"
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "the Gulf"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Digital marketing",
+                "description": "Social media, SEO, Meta and Google ads run by one team, reported on enquiries rather than impressions. Studio in Kerala, working with clients in the Gulf too.",
+                "url": "https://bytezo.vercel.app/services/digital-marketing/",
+                "provider": {
+                  "@id": "https://bytezo.vercel.app/#organization"
+                },
+                "areaServed": [
+                  {
+                    "@type": "AdministrativeArea",
+                    "name": "Kerala"
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "the Gulf"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Video production",
+                "description": "Brand films, product videos, reels and event coverage, with script, shoot, edit and delivery handled by one team. Shot on location across Kerala.",
+                "url": "https://bytezo.vercel.app/services/video-production/",
+                "provider": {
+                  "@id": "https://bytezo.vercel.app/#organization"
+                },
+                "areaServed": [
+                  {
+                    "@type": "AdministrativeArea",
+                    "name": "Kerala"
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "the Gulf"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Personal branding",
+                "description": "Personal branding for founders, doctors, lawyers and creators: a clear position, a profile that supports it, and content you can actually keep up.",
+                "url": "https://bytezo.vercel.app/services/personal-branding/",
+                "provider": {
+                  "@id": "https://bytezo.vercel.app/#organization"
+                },
+                "areaServed": [
+                  {
+                    "@type": "AdministrativeArea",
+                    "name": "Kerala"
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "the Gulf"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Influencer marketing",
+                "description": "Creator discovery, briefs, delivery and per-creator reporting. Campaigns for brands selling in Kerala, run from a studio in Kottakkal.",
+                "url": "https://bytezo.vercel.app/services/influencer-marketing/",
+                "provider": {
+                  "@id": "https://bytezo.vercel.app/#organization"
+                },
+                "areaServed": [
+                  {
+                    "@type": "AdministrativeArea",
+                    "name": "Kerala"
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "the Gulf"
+                  }
+                ]
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Web and app development",
+                "description": "Business websites, e-commerce, web apps and mobile apps. Fast, findable, and handed over with the code and the accounts in your name.",
+                "url": "https://bytezo.vercel.app/services/web-and-app-development/",
+                "provider": {
+                  "@id": "https://bytezo.vercel.app/#organization"
+                },
+                "areaServed": [
+                  {
+                    "@type": "AdministrativeArea",
+                    "name": "Kerala"
+                  },
+                  {
+                    "@type": "Place",
+                    "name": "the Gulf"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": "https://bytezo.vercel.app/#localbusiness",
+        "name": "Bytezo",
+        "url": "https://bytezo.vercel.app/",
+        "logo": "https://bytezo.vercel.app/icon-512.png",
+        "image": "https://bytezo.vercel.app/og-image.png",
+        "description": "Bytezo is a creative marketing agency in Kottakkal, Malappuram, running branding, ads, video and websites for businesses across Kerala and the Gulf.",
+        "telephone": "+91 94470 71972",
+        "email": "bytezoofficial@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "2nd Floor, Bismilla Tower, Tirur-Malappuram-Manjeri Rd, Changuvetty",
+          "addressLocality": "Kottakkal",
+          "addressRegion": "Kerala",
+          "postalCode": "676503",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          {
+            "@type": "AdministrativeArea",
+            "name": "Kerala"
+          },
+          {
+            "@type": "Place",
+            "name": "the Gulf"
+          }
+        ],
+        "foundingDate": "2026-09-15",
+        "parentOrganization": {
+          "@id": "https://bytezo.vercel.app/#organization"
+        }
+      }
     ]
   }
   </script>
